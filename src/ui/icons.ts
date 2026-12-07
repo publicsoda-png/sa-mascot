@@ -10,7 +10,7 @@ import { SPARK_SVG } from './styles';
 const VS15 = '︎';
 const GLYPH: Partial<Record<IconId, string>> = {
   heart: '♥' + VS15, star: '★' + VS15, moon: '☾' + VS15, sun: '☼' + VS15, cloud: '☁' + VS15, question: '?', exclaim: '!',
-  clock: '◷' + VS15, coin: '✦', sleep: 'Z', meds: '+',
+  clock: '◷' + VS15, coin: '✦', sleep: 'Z', meds: '+', dots: '…',
 };
 const WORD: Partial<Record<IconId, { en: string; da: string }>> = {
   food: { en: 'FOOD', da: 'MAD' }, clean: { en: 'CLEAN', da: 'REN' }, play: { en: 'PLAY', da: 'LEG' }, drop: { en: 'DROP', da: 'DROP' },

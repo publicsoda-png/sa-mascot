@@ -922,6 +922,8 @@ ${(['hunger', 'mood', 'hygiene', 'energy', 'health'] as const).map(k => `<div cl
       renderer: () => this.renderer,
       unbusy: () => { this.busy = false; },
       react: (sit: string) => this.react(sit),
+      moment: (sit: string) => this.moment(sit, 0),
+      log: () => this.openLog(),
     };
   }
 }

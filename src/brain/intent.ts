@@ -5,7 +5,7 @@
 export const POSES = ['idle', 'walk', 'sit', 'sleep', 'eat', 'wash', 'wave', 'cheer', 'dance', 'sick', 'hatch', 'love', 'sleepy', 'lookup'] as const;
 export const GESTURES = ['nod', 'shake', 'jump', 'shrug', 'point', 'hide', 'stomp', 'slump', 'shiver', 'wave'] as const;
 export const EMOTES = ['question', 'exclaim', 'heart', 'zzz', 'sparkle', 'cloud', 'sweat', 'note', 'clock', 'dots'] as const;
-export const ICONS = ['food', 'clean', 'sleep', 'meds', 'play', 'heart', 'sparkle', 'clock', 'drop', 'box', 'sticker', 'sun', 'moon', 'cloud', 'question', 'exclaim', 'coin', 'home', 'archive', 'star'] as const;
+export const ICONS = ['food', 'clean', 'sleep', 'meds', 'play', 'heart', 'sparkle', 'clock', 'drop', 'box', 'sticker', 'sun', 'moon', 'cloud', 'question', 'exclaim', 'coin', 'home', 'archive', 'star', 'dots'] as const;
 
 export type PoseId = (typeof POSES)[number];
 export type GestureId = (typeof GESTURES)[number];

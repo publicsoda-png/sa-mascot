@@ -63,7 +63,7 @@ export function validateBank(f: BankFile): string[] {
   for (const e of b.all) {
     const worst = fill(e.text, MAX_VARS) ?? e.text;
     if (worst.length > LIMITS.bubbleText) errs.push(`${e.id}: for lang (${worst.length}) "${worst}"`);
-    if (e.text !== e.text.toUpperCase()) errs.push(`${e.id}: ikke versaler`);
+    const bare = e.text.replace(/\{\w+\}/g, ''); if (bare !== bare.toUpperCase()) errs.push(`${e.id}: ikke versaler`);
     if (!textOk(worst)) errs.push(`${e.id}: forbudt ord/tegn "${e.text}"`);
     if (!e.icons.length) errs.push(`${e.id}: mangler ikon`);
     for (const i of e.icons) if (!(ICONS as readonly string[]).includes(i)) errs.push(`${e.id}: ukendt ikon ${i}`);

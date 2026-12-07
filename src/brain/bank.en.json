@@ -210,7 +210,13 @@
    "HOOD UP. EYES OPEN~question",
    "ARCHIVE STATUS: FINE~archive",
    "PRETENDING TO WORK~archive,cloud",
-   "TAP TAP. ANYONE?~question"
+   "TAP TAP. ANYONE?~question",
+   "DUSTING THE TOP SHELF~archive",
+   "A PIGEON LOOKED IN. RUDE~question",
+   "HUMMING ON THE INSIDE~cloud",
+   "MY HOOD IS ON POINT~star",
+   "ONE MORE LAP OF THE ARCHIVE~archive",
+   "PUFFER STATUS: PUFFY~star"
   ],
   "chill": [
    "CHILL MODE~cloud,heart",

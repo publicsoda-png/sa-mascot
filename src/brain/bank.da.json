@@ -210,7 +210,13 @@
    "HÆTTEN OPPE. ØJNENE ÅBNE~question",
    "ARKIVSTATUS: FINT~archive",
    "LADER SOM OM JEG ARBEJDER~archive,cloud",
-   "BANK BANK. NOGEN DER?~question"
+   "BANK BANK. NOGEN DER?~question",
+   "STØVER DEN ØVERSTE HYLDE AF~archive",
+   "EN DUE KIGGEDE IND. FRÆKT~question",
+   "NYNNER INDENI~cloud",
+   "HÆTTEN SIDDER PERFEKT~star",
+   "EN RUNDE MERE I ARKIVET~archive",
+   "DUNJAKKESTATUS: PUFFET~star"
   ],
   "chill": [
    "CHILL MODE~cloud,heart",
