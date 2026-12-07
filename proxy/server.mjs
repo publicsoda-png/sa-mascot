@@ -3,12 +3,12 @@
  * MASCOT-proxy — MOCK (standard). Svarer fra samme replikbank som den lokale hjerne med 200–900 ms ventetid.
  * Fejlveje til tests: /fejl/<timeout|500|refusal|badjson>/v1/mascot/... eller ?fejl=...
  * Live-udgaven (Claude via Anthropic SDK) bygges først i F4 og kræver Frederiks ja — den findes ikke her.
- * Ingen nøgler, ingen database, ingen log af kroppe. Port: MASCOT_PORT (standard 4020).
+ * Ingen nøgler, ingen database, ingen log af kroppe. Port: MASCOT_PORT (standard 4040).
  */
 import { createServer } from 'node:http';
 import { readFileSync } from 'node:fs';
 
-const PORT = +(process.env.MASCOT_PORT || 4020);
+const PORT = +(process.env.MASCOT_PORT || 4040);
 const banks = Object.fromEntries(['en', 'da'].map(l => [l, JSON.parse(readFileSync(new URL(`../src/brain/bank.${l}.json`, import.meta.url), 'utf8'))]));
 const DAILY_CAP = 6;
 const perSession = new Map(); // session → {day, n}

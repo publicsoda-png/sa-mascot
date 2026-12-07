@@ -14,7 +14,7 @@ function log(type: string, detail: unknown) {
   (window as any).received.push({ type, detail });
   logEl.textContent = `${new Date().toLocaleTimeString()} ${type} ${JSON.stringify(detail)}\n` + logEl.textContent!.slice(0, 4000);
 }
-const BASE_CFG = (): Partial<HostConfig> => ({ account: { id: acct, ageConfirmed: true }, level: { index: level, name: level ? `LEVEL ${level}` : '' }, brain: { endpoint: brain ? 'http://localhost:4020' : null }, features: { minigames: true, quest: 'safe', death: 'runaway' } });
+const BASE_CFG = (): Partial<HostConfig> => ({ account: { id: acct, ageConfirmed: true }, level: { index: level, name: level ? `LEVEL ${level}` : '' }, brain: { endpoint: brain ? 'http://localhost:4040' : null }, features: { minigames: true, quest: 'safe', death: 'runaway' } });
 
 function mount() {
   frames.forEach(f => f.destroy()); frames.length = 0;
@@ -61,7 +61,7 @@ const actions: Record<string, () => void> = {
   cart: () => { cart++; send({ type: 'cart.changed', payload: { count: cart } }); },
   hide: () => send({ type: 'app.visibility', payload: { visible: false } }),
   show: () => send({ type: 'app.visibility', payload: { visible: true } }),
-  brain: () => { brain = !brain; document.querySelector('[data-ev="brain"]')!.textContent = brain ? 'BRAIN: MOCK 4020' : 'BRAIN: MOCK'; targets.forEach(t => t.configure({ brain: { endpoint: brain ? 'http://localhost:4020' : null } })); },
+  brain: () => { brain = !brain; document.querySelector('[data-ev="brain"]')!.textContent = brain ? 'BRAIN: MOCK 4040' : 'BRAIN: MOCK'; targets.forEach(t => t.configure({ brain: { endpoint: brain ? 'http://localhost:4040' : null } })); },
 };
 document.querySelectorAll<HTMLButtonElement>('[data-ev]').forEach(b => b.addEventListener('click', () => actions[b.dataset.ev!]()));
 document.getElementById('t-direct')!.addEventListener('click', () => { tab = 'direct'; mount(); });

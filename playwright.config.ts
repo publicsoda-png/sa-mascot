@@ -21,7 +21,7 @@ export default defineConfig({
   ],
   webServer: [
     { command: 'pnpm dev', url: 'http://localhost:5180/standalone/', reuseExistingServer: true, timeout: 30_000 },
-    { command: 'node proxy/server.mjs', url: 'http://localhost:4020/health', reuseExistingServer: true },
+    { command: 'node proxy/server.mjs', url: 'http://localhost:4040/health', reuseExistingServer: true },
     { command: 'npx vite build --config vite.config.ts --outDir ../dist/perf --logLevel error && npx vite preview --config vite.config.ts --outDir ../dist/perf --port 5182 --strictPort', url: 'http://localhost:5182/standalone/', reuseExistingServer: true, timeout: 60_000 },
   ],
 });

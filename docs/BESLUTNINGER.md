@@ -11,3 +11,4 @@
 9. **QC-runde**: planens 3 Opus-dommere blev ikke kørt som separate agenter (byggeren må ikke selv starte agenter). Byggeren gennemgik selv alle skærmbilleder i 390/320/1280; fund rettet: søvnpose i RIG (F13 med lukkede låg), meander-data-URL, feed-modal blokeret af tomgangsposer, favicon-404.
 10. **"CHEF'S KISS. NO MOUTH"** og lignende replikker fjernet — maskoten har ingen mund, og den skal heller ikke nævnes.
 11. **Browserens "Failed to load resource 500"** under de tilsigtede proxy-fejltests filtreres i testen (netværksniveau); JS-fejl tolereres aldrig.
+- Mock-proxy flyttet fra 4020 til **4040** (07-12): sense-archives-app bruger 4020 som MOCK_PORT (docs/STACK.md).

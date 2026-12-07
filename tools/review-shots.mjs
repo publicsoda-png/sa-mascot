@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Samler review-screenshots til Gate A / B (og C). Kræver dev-server på 5180 + mock på 4020. Lyd slået fra.
+// Samler review-screenshots til Gate A / B (og C). Kræver dev-server på 5180 + mock på 4040. Lyd slået fra.
 import { chromium } from '@playwright/test';
 import { mkdirSync } from 'node:fs';
 const OUT = new URL('../review/out/', import.meta.url).pathname;

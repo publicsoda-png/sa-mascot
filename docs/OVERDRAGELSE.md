@@ -4,7 +4,7 @@
 cd ~/Documents/sa-mascot
 pnpm install
 pnpm dev          # http://localhost:5180  (standalone, host-demo, gate-a; LAN: http://<mac-ip>:5180)
-pnpm mock         # mock-hjerne på http://localhost:4020
+pnpm mock         # mock-hjerne på http://localhost:4040
 pnpm typecheck && pnpm test && pnpm e2e    # unit+brand (vitest) og e2e+kontrakt (Playwright, system-Chrome, lyd fra)
 pnpm build        # dist/lib (pakke til appen) + dist/site
 node tools/review-shots.mjs all            # review-skærmbilleder → review/out/
