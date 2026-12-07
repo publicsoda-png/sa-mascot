@@ -19,6 +19,12 @@ import { GAME_KINDS, startGame, type GameKind } from './games';
 import { startRun } from './quest';
 import { renderLog } from './log';
 import { STATE_KEY } from '../core/state';
+import { CONTRACT_MINOR, type Entitlements, type PieceRef } from '../host/contract';
+import { cardApply, pieceId, type CardAction, type CardEvent } from '../rewards/card';
+import { resolveRewards, ruleFor, patrolDrawer, type Rewards } from '../rewards/resolve';
+import type { Ladder, RoomsFile, PiecesFile } from '../rewards/types';
+import { verifyEntitlements } from '../rewards/sig';
+import { ROOM_CSS, roomSVG, sealSVG, plateHTML, keyTurn, inlay, fmtDate } from './rooms';
 
 export const VERSION = '2.0.0';
 const DEV = import.meta.env.DEV;
@@ -77,6 +83,16 @@ export class SaMascotElement extends HTMLElement {
   private loadSeq = 0;
   private lastHost: { levelName?: string; lastPurchaseCategory?: string } = {};
   private soundTouched = false;
+  /* kontrakt 1.1 — belønninger */
+  private ladder: Ladder | null = null;
+  private roomsFile: RoomsFile | null = null;
+  private piecesFile: PiecesFile | null = null;
+  private pubKey: JsonWebKey | null = null;
+  private ceremonyShown = false;
+  private cere: { close(): void } | null = null;
+  private visible = true;
+  private roomKey = '';
+  private curateSel: number | null = null;
   /** Kun i udviklingsbyg (plan §3.2). */
   debug?: Record<string, any>;
 
@@ -99,6 +115,8 @@ export class SaMascotElement extends HTMLElement {
     return 'legacy';
   }
   now() { return Date.now() + this.offset; }
+  /** 1.1: oprindelser broen accepterer (sat af værten via configure). */
+  get trustedOrigins(): string[] { return this.cfg.trustedOrigins || []; }
 
   connectedCallback() {
     if (this.started) return;
@@ -144,8 +162,8 @@ export class SaMascotElement extends HTMLElement {
     if (partial.level?.name) this.lastHost.levelName = partial.level.name;
     if (this.S) {
       if (partial.unlocks) this.applyUnlocks(partial.unlocks.map(u => u.id), 'gift');
-      if (partial.entitlements) this.applyUnlocks(partial.entitlements.map(u => u.id), 'level');
-      if (partial.level) this.levelUnlocks();
+      if (partial.level) { this.levelUnlocks(); if (!partial.entitlements) this.cardDo({ type: 'card.level', index: partial.level.index ?? 0, name: partial.level.name ?? '', peakIndex: partial.level.peakIndex }); }
+      if (partial.entitlements) this.syncEntitlements(partial.entitlements);
       if ((partial.account && partial.account.id !== prevAcct) || partial.storage) this.switchAccount(prevAcct);
       else this.build();
     }
@@ -167,14 +185,35 @@ export class SaMascotElement extends HTMLElement {
           if (!r.category || r.category === '*' || lines.some(l => l.category === r.category)) ids.push(r.unlock);
         }
         this.applyUnlocks(ids, 'order');
+        // Uden entitlements (v1.0-vært) laves pladerne lokalt; ellers er entitlements sandheden og afstemmer.
+        if (!this.cfg.entitlements && p.orderRef) {
+          const at = new Date(this.now()).toISOString();
+          const pieces: PieceRef[] = lines.filter(l => typeof l.sku === 'string').map(l => ({ key: l.sku, orderRef: String(p.orderRef), at, category: l.category }));
+          this.cardDo({ type: 'card.piece.add', pieces });
+        }
         this.react('order_paid');
         break;
       }
-      case 'order.refunded': this.react('order_refunded'); break;
-      case 'drop.upcoming': this.react('drop_upcoming', { nav: 'drops' }); break;
-      case 'drop.opened': this.react('drop_opened', { nav: 'drops' }); break;
+      case 'order.refunded': if (p.orderRef) this.cardDo({ type: 'card.piece.remove', orderRef: String(p.orderRef) }); break;
+      case 'drop.upcoming': {
+        const yo = this.cfg.entitlements?.yourOpensAt;
+        if (yo && this.rewards()?.abilities.has('opening-time')) {
+          const d = new Date(yo);
+          if (!isNaN(d.getTime())) { this.react('opening_time', { nav: 'drops', vars: { time: `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}` } }); break; }
+        }
+        this.react('drop_upcoming', { nav: 'drops' }); break;
+      }
+      case 'drop.opened': {
+        // Datostempel kun hvis man var til stede (logget ind og appen synlig).
+        if (this.visible && (typeof document === 'undefined' || document.visibilityState !== 'hidden')) {
+          const at = new Date(this.now()).toISOString();
+          this.cardDo({ type: 'card.opening', id: String(p.id || 'opening-' + at.slice(0, 10)), at });
+        }
+        this.react('drop_opened', { nav: 'drops' }); break;
+      }
       case 'cart.changed': if ((+p.count || 0) > 0) this.react('cart_changed'); break;
-      case 'app.visibility': p.visible === false ? this.onHide() : this.resume(); break;
+      case 'app.visibility': this.visible = p.visible !== false; p.visible === false ? this.onHide() : this.resume(); break;
+      case 'entitlements.changed': if (p.entitlements) this.syncEntitlements(p.entitlements); break;
       default: return; // ukendte typer ignoreres stille
     }
   }
@@ -189,6 +228,7 @@ export class SaMascotElement extends HTMLElement {
     const seq = ++this.loadSeq;
     if (!this.customStorage) this.storage = new LocalStorageAdapter(this.storageKey());
     fetch(this.assetBase + 'unlocks.json').then(r => (r.ok ? r.json() : null)).then(j => { this.unlockRules = j; }).catch(() => {});
+    await this.loadRewards();
     let raw: unknown = null;
     try { raw = await this.storage.load(); } catch { this.emit('mascot:error', { code: 'storage_load' }); }
     if (seq !== this.loadSeq) return;
@@ -204,10 +244,12 @@ export class SaMascotElement extends HTMLElement {
     if (this.mode === 'full') this.S.mem.hours[new Date(this.now()).getHours()]++;
     this.wasAsleep = sleepingAt(this.S, this.now());
     this.applyUnlocks(this.cfg.unlocks.map(u => u.id), 'gift');
+    this.cardDo({ type: 'card.account', account: this.acctHash() }, true);
+    if (this.cfg.entitlements) await this.syncEntitlements(this.cfg.entitlements, true);
     this.build();
     this.handleEvents(r.events, true);
     this.startLoops();
-    this.emit('mascot:ready', { version: VERSION, contract: CONTRACT_VERSION });
+    this.emit('mascot:ready', { version: VERSION, contract: CONTRACT_VERSION, minor: CONTRACT_MINOR });
     this.sendState(true);
     if (this.mode === 'full') {
       const sit = openingSituation(this.S, this.now(), awayMs, this.S.mem.counts.neglectedHours - neglectBefore);
@@ -216,6 +258,7 @@ export class SaMascotElement extends HTMLElement {
       else if (sit) this.moment(sit, awayMs);
       else if (this.S.stage === 'alive' && !this.wasAsleep) this.actPose('wave', 2600);
       this.persist();
+      this.later(1200, () => this.maybeCeremony());
     }
     document.addEventListener('visibilitychange', this.onVis);
     window.addEventListener('pagehide', this.onHide);
@@ -235,9 +278,13 @@ export class SaMascotElement extends HTMLElement {
     }
     this.S = catchUp(merged || freshState(this.now()), this.now(), this.rng).state;
     this.applyUnlocks(this.cfg.unlocks.map(u => u.id), 'gift');
+    this.cardDo({ type: 'card.account', account: this.acctHash() }, true);
+    if (this.cfg.entitlements && this.cfg.account.id) await this.syncEntitlements(this.cfg.entitlements, true);
+    else if (this.cfg.account.id && this.cfg.level.index) this.cardDo({ type: 'card.level', index: this.cfg.level.index, name: this.cfg.level.name, peakIndex: this.cfg.level.peakIndex }, true);
     await this.persist();
     this.build();
     this.sendState(true);
+    this.later(600, () => this.maybeCeremony());
   }
 
   private persist(): Promise<void> {
@@ -619,7 +666,7 @@ export class SaMascotElement extends HTMLElement {
     const t = this.t;
     const mode = this.mode;
     const meander = `background-image:url("data:image/svg+xml,${encodeURIComponent(MEANDER_SVG).replace(/'/g, '%27')}")`;
-    let html = `<style>${CSS}</style><div class="sr" aria-live="polite" data-ui="live"></div>`;
+    let html = `<style>${CSS}${ROOM_CSS}</style><div class="sr" aria-live="polite" data-ui="live"></div>`;
     if (mode === 'full') {
       html += `<div class="device ${this.reduced ? 'reduced' : ''}" data-ui="device">
 <div class="meander" style='${meander}' aria-hidden="true"></div>
@@ -632,7 +679,9 @@ export class SaMascotElement extends HTMLElement {
 </header>
 <main class="screen" data-ui="screen">
   <div class="sky" data-ui="sky" aria-hidden="true"></div>
-  <div class="graffiti" aria-hidden="true"><div class="graf" data-ui="grafA"></div><div class="graf" data-ui="grafB"></div></div>
+  <div class="graffiti" aria-hidden="true" data-ui="graffiti"><div class="graf" data-ui="grafA"></div><div class="graf" data-ui="grafB"></div></div>
+  <div class="room" data-ui="room"></div>
+  <button type="button" class="plate-btn" data-act="rooms" data-ui="platebtn"></button>
   <div class="petwrap" data-ui="petwrap" role="button" tabindex="0" aria-label="MASCOT"></div>
   <div class="props" data-ui="props"></div>
   <div class="fx" data-ui="fx" aria-hidden="true"></div>
@@ -693,7 +742,7 @@ ${(['hunger', 'mood', 'hygiene', 'energy', 'health'] as const).map(k => `<div cl
     const acts: Record<string, () => void> = {
       feed: () => this.openFeed(), play: () => this.play(), clean: () => this.clean(), lights: () => this.lights(), meds: () => this.meds(),
       run: () => this.run(), log: () => this.openLog(), archive: () => this.openArchive(), save: () => this.openSave(),
-      close: () => this.closeModal(), sound: () => this.toggleSound(),
+      close: () => this.closeModal(), sound: () => this.toggleSound(), rooms: () => this.openRooms(),
     };
     this.sr.querySelectorAll<HTMLElement>('[data-act]').forEach(b => {
       const a = b.dataset.act!;
@@ -761,7 +810,7 @@ ${(['hunger', 'mood', 'hygiene', 'energy', 'health'] as const).map(k => `<div cl
     if (!this.busy && !this.dozing) this.renderer.setLook(look);
     const m = moodOf(S, now);
     this.sound.setMood(m === 'great' ? 'great' : m === 'asleep' ? 'asleep' : m === 'low' || m === 'critical' ? 'low' : 'ok', new Date(now).getHours());
-    if (this.mode === 'mini') { this.ui.mood.textContent = `${this.t.bond} ${S.bond} · ${this.t.mini.mood[m]}`; return; }
+    if (this.mode === 'mini') { const sl = this.rewards()?.seal; this.ui.mood.textContent = `${this.t.bond} ${S.bond} · ${this.t.mini.mood[m]}${sl ? ' · ' + sl.numeral : ''}`; return; }
     if (this.mode !== 'full') return;
     this.sr.querySelectorAll<HTMLElement>('.stat').forEach(el => {
       const k = el.dataset.stat as keyof MascotState['stats'], v = Math.round(S.stats[k]);
@@ -770,6 +819,7 @@ ${(['hunger', 'mood', 'hygiene', 'energy', 'health'] as const).map(k => `<div cl
       el.classList.toggle('low', v < 25);
     });
     this.ui.bond.textContent = `${this.t.bond} ${S.bond}`;
+    this.drawRoom();
     this.ui.coins.textContent = `✦ ${S.coins}`;
     const over = this.ui.over;
     if (S.stage === 'gone' || S.stage === 'dead') {
@@ -817,6 +867,194 @@ ${(['hunger', 'mood', 'hygiene', 'energy', 'health'] as const).map(k => `<div cl
     this.dispatchEvent(new CustomEvent(name, { detail, bubbles: true, composed: true }));
   }
 
+  /* ---------------- kontrakt 1.1: kortet åbner rum ---------------- */
+  private async loadRewards() {
+    if (this.ladder) return;
+    const get = (f: string) => fetch(this.assetBase + 'rewards/' + f).then(r => (r.ok ? r.json() : null)).catch(() => null);
+    const [l, r, p, k] = await Promise.all([get('ladder.json'), get('rooms.json'), get('pieces.json'), get('pubkey.json')]);
+    this.ladder = l; this.roomsFile = r; this.piecesFile = p; this.pubKey = k?.jwk || null;
+  }
+
+  private acctHash(): string | null {
+    const id = this.cfg.account.id;
+    return id ? 'a' + seedFrom(id).toString(36) : null;
+  }
+
+  rewards(): Rewards | null {
+    if (!this.S || !this.ladder) return null;
+    return resolveRewards(this.S.card, this.ladder, this.cfg.levels);
+  }
+
+  private cardDo(a: CardAction, quiet = false) {
+    if (!this.S || !this.ladder) return;
+    const r = cardApply(this.S.card, a, this.ladder);
+    this.S.card = r.card;
+    this.roomKey = '';
+    if (!quiet) this.handleCard(r.events);
+    this.persist();
+    if (this.started && this.ui.screen) this.render();
+  }
+
+  private async syncEntitlements(e: Entitlements, quiet = false) {
+    if (!e || typeof e !== 'object') return;
+    const v = await verifyEntitlements(e, this.pubKey);
+    if (v === 'bad') { this.emit('mascot:error', { code: 'entitlements_sig' }); return; }
+    if (!this.cfg.account.id) return; // gæst: ingen kort
+    this.cardDo({ type: 'card.sync', entitlements: e, account: this.acctHash() }, quiet);
+    if (!quiet) this.later(400, () => this.maybeCeremony());
+  }
+
+  private handleCard(evs: CardEvent[]) {
+    for (const e of evs) {
+      if (e.type === 'opening_stamp') { this.sound.play('jingle'); this.react('opening_stamp'); }
+      if (e.type === 'card_lower') this.react('card_lower');
+      if (e.type === 'room_new' || e.type === 'piece_new') this.later(300, () => this.maybeCeremony());
+    }
+  }
+
+  /** Højst én ceremoni pr. besøg; resten venter i kø (overlever genstart). */
+  maybeCeremony() {
+    const S = this.S;
+    if (!S || this.mode !== 'full' || this.cere || this.ceremonyShown || !this.ladder || !this.ui.device) return;
+    if (this.overlay || !this.ui.modal?.classList.contains('hidden')) return;
+    const next = S.card.pending[0];
+    if (!next) return;
+    const t = this.t;
+    const rw = this.rewards()!;
+    this.ceremonyShown = true;
+    const done = (id: string) => () => {
+      this.cere = null;
+      this.cardDo({ type: 'card.reveal.done', id }, true);
+      this.build();
+      if (id.startsWith('room:')) this.react('room_new', { busyMs: 2400 });
+      else { this.actPose('cheer', 1800); this.react('piece_new'); }
+    };
+    if (next.startsWith('room:')) {
+      const room = next.slice(5);
+      const fresh = rw.rooms.filter(r => !S.card.seen.includes('room:' + r) && r !== 'street');
+      const list = fresh.map(r => t.card.roomName[r] || r);
+      const tier = this.ladder.tiers.find(x => x.room === room);
+      list.push(...[...new Set(this.ladder.tiers.filter(x => fresh.includes(x.room)).flatMap(x => x.abilities))].map(a => t.card.ability[a] || a));
+      this.sound.play('jingle');
+      this.cere = keyTurn(this.ui.device, {
+        seal: rw.seal || tier?.seal || null, levelName: S.card.levelName, roomId: room, roomName: t.card.roomName[room] || room,
+        list: [...new Set(list)], figure: this.figureStill(), reduced: this.reduced, t, onDone: done(next),
+      });
+      if (this.ui.live) this.ui.live.textContent = `${t.card.newRoom}: ${t.card.roomName[room] || room}`;
+    } else {
+      // Alle ventende plader fra samme ordre i én ceremoni.
+      const orderRef = next.split(':')[1];
+      const ids = S.card.pending.filter(x => x.startsWith(`piece:${orderRef}:`));
+      const pieces = S.card.pieces.filter(p => ids.includes(pieceId(p)));
+      const plates = pieces.slice(0, 3).map(p => plateHTML(p, ruleFor(p, this.piecesFile), this.assetBase, t));
+      this.cere = inlay(this.ui.device, {
+        plates, more: Math.max(0, pieces.length - 3), reduced: this.reduced, t,
+        onDone: () => { this.cere = null; for (const id of ids) this.cardDo({ type: 'card.reveal.done', id }, true); this.build(); this.actPose('cheer', 1800); this.react('piece_new'); },
+      });
+      if (this.ui.live) this.ui.live.textContent = t.card.archived;
+      void done;
+    }
+  }
+
+  /** Item-id → kunst til væggen (officielle filer eller typografisk plade). */
+  private wallArt = (item: string): { img?: string; text?: string } | null => {
+    if (item.startsWith('sticker:')) { const a = STICKER_ART[item.slice(8)]; return a ? { img: `${this.assetBase}graffiti/${a}.png` } : { text: item.slice(8).toUpperCase() }; }
+    if (item.startsWith('unlock:')) { const u = this.unlockRules?.items.find(x => x.id === item.slice(7)); return u?.art ? { img: `${this.assetBase}graffiti/${u.art}.png` } : null; }
+    if (item.startsWith('piece:')) {
+      const p = this.S?.card.pieces.find(x => pieceId(x) === item); if (!p) return null;
+      const r = ruleFor(p, this.piecesFile);
+      return r.motif ? { img: `${this.assetBase}graffiti/${r.motif}.png` } : { text: (p.number || p.title || p.key).toUpperCase().slice(0, 8) };
+    }
+    return null;
+  };
+
+  private drawRoom() {
+    const S = this.S, rw = this.rewards();
+    const host = this.ui.room, btn = this.ui.platebtn;
+    if (!S || !rw || !host || !this.roomsFile) { if (btn) btn.classList.add('hidden'); return; }
+    const room = this.roomsFile.rooms.find(r => r.id === rw.room);
+    const now = this.now();
+    const night = sleepingAt(S, now) || isNightAt(now);
+    const day = new Date(now).toDateString();
+    const spinKey = `door:${day}`;
+    const spin = rw.room === 'vault' && rw.abilities.has('vault-door') && !S.card.seen.includes(spinKey);
+    const drawers = room?.drawers ? room.drawers.cols * room.drawers.rows : 0;
+    const patrol = rw.abilities.has('patrol') && rw.room === 'stacks' ? patrolDrawer(now, drawers) : null;
+    const curate = host.classList.contains('curate');
+    const key = JSON.stringify([rw.room, night, patrol, spin, S.card.wall, rw.wallSlots, curate, this.curateSel, this.langCode, S.card.pieces.length]);
+    const name = this.t.card.roomName[rw.room] || rw.room;
+    btn.textContent = rw.seal ? `${name} · ${rw.seal.numeral}` : name;
+    btn.setAttribute('aria-label', `${this.t.card.rooms}: ${btn.textContent}`);
+    btn.classList.toggle('hidden', S.stage !== 'alive' && S.stage !== 'egg');
+    this.ui.graffiti?.classList.toggle('hidden', rw.room !== 'street');
+    if (key === this.roomKey || !room) return;
+    this.roomKey = key;
+    host.dataset.room = rw.room;
+    host.innerHTML = roomSVG(room, this.roomsFile, {
+      night, nightLamp: rw.abilities.has('night-lamp'), patrol, spin, label: name,
+      wall: S.card.wall, wallSlots: rw.wallSlots, curate, selected: this.curateSel, art: this.wallArt,
+    });
+    if (spin) { S.card.seen = S.card.seen.filter(x => !x.startsWith('door:')).concat(spinKey); this.persist(); }
+  }
+
+  private openRooms() {
+    const S = this.S, rw = this.rewards(); if (!S || !rw) return;
+    const t = this.t;
+    const wrap = document.createElement('div');
+    const rows = [
+      ...rw.rooms.map((r, i) => {
+        const tier = this.ladder!.tiers.find(x => x.room === r);
+        return `<li><button type="button" data-room="${r}" aria-current="${r === rw.room}"><span>${tier ? tier.seal.numeral + ' ' : ''}${t.card.roomName[r] || r}</span><small>${i === 0 ? '' : (rw.ladder.find(l => l.tier.room === r)?.name || '')}</small></button></li>`;
+      }),
+      ...rw.locked.map(l => `<li><div class="lk"><span>${this.ladder!.tiers.find(x => x.room === l.room)!.seal.numeral} ${t.card.roomName[l.room] || l.room}</span><small>${l.invitationOnly ? t.card.byInvitation : `${t.card.locked}${l.name ? ' · ' + l.name : ''}`}</small></div></li>`),
+    ];
+    wrap.innerHTML = `<ul class="rlist">${rows.join('')}</ul><div class="row" style="margin-top:10px"><button type="button" class="act" data-x="card">${t.card.theCard}</button><button type="button" class="act" data-x="curate">${t.card.curate}</button></div>`;
+    wrap.querySelectorAll<HTMLButtonElement>('[data-room]').forEach(b => b.addEventListener('click', () => { this.cardDo({ type: 'card.room.select', room: b.dataset.room! }, true); this.closeModal(); }));
+    wrap.querySelector('[data-x="card"]')!.addEventListener('click', () => this.openCard());
+    wrap.querySelector('[data-x="curate"]')!.addEventListener('click', () => this.openCurate());
+    this.openModal(t.card.rooms, wrap);
+  }
+
+  private openCard() {
+    const S = this.S, rw = this.rewards(); if (!S || !rw) return;
+    const t = this.t;
+    const wrap = document.createElement('div'); wrap.className = 'cardview';
+    const guest = !S.card.account;
+    const tr = rw.ladder.map(l => `<tr class="${l.open ? 'open' : 'shut'}"><td>${l.tier.seal.numeral}</td><td>${l.name || ''}${l.tier.invitationOnly ? `<br><small>${t.card.byInvitation}</small>` : ''}</td><td>${t.card.roomName[l.tier.room]}<br><small>${l.tier.abilities.map(a => t.card.ability[a] || a).join(' · ')}</small></td></tr>`).join('');
+    const kept = !guest && S.card.peakIndex > S.card.levelIndex ? `<div class="note">${t.card.roomsKept(S.card.levelName)}</div>` : '';
+    wrap.innerHTML = `${rw.seal ? sealSVG(rw.seal, 88) : ''}<div class="lv">${guest ? t.card.guest : S.card.levelName}</div>${kept}
+<table class="ladder"><tr><th>${t.card.level}</th><th></th><th>${t.card.gives}</th></tr>${tr}</table>
+<div class="note">${t.card.careNever}</div>${guest ? '' : `<button type="button" class="act" data-x="see" style="width:100%;margin-top:10px">${t.card.seeCard}</button>`}`;
+    wrap.querySelector('[data-x="see"]')?.addEventListener('click', () => this.emit('mascot:request-navigate', { to: 'account', ref: 'card' }));
+    this.openModal(t.card.theCard, wrap);
+  }
+
+  /** Kuratér væggen: tryk på en plads, derefter på et stykke (tryk, ikke træk). Tastatur: Tab + Enter. */
+  private openCurate() {
+    const S = this.S, rw = this.rewards(); if (!S || !rw) return;
+    const t = this.t;
+    const items: { id: string; label: string }[] = [
+      ...S.stickers.map(id => ({ id: 'sticker:' + id, label: t.stickers[id] || id })),
+      ...S.unlocks.filter(id => this.unlockRules?.items.some(u => u.id === id && u.art)).map(id => ({ id: 'unlock:' + id, label: this.unlockRules!.items.find(u => u.id === id)!.label[this.langCode] })),
+      ...S.card.pieces.map(p => ({ id: pieceId(p), label: (p.title || p.key).toUpperCase() })),
+    ];
+    const wrap = document.createElement('div');
+    const cell = (item: string | null) => { const a = item ? this.wallArt(item) : null; return a?.img ? `<img src="${a.img}" alt="">` : a?.text || t.card.empty; };
+    const paint = () => {
+      wrap.innerHTML = `<p>${t.card.pickSlot}</p><div class="slots">${Array.from({ length: rw.wallSlots }, (_, i) => `<button type="button" data-slot="${i}" aria-pressed="${this.curateSel === i}" aria-label="${i + 1}">${cell(S.card.wall[i] || null)}</button>`).join('')}</div>
+<div class="picker"><button type="button" data-item="">${t.card.empty}</button>${items.map(it => `<button type="button" data-item="${it.id}" aria-label="${it.label}">${cell(it.id) === t.card.empty ? it.label : cell(it.id)}</button>`).join('')}</div>`;
+      wrap.querySelectorAll<HTMLButtonElement>('[data-slot]').forEach(b => b.addEventListener('click', () => { this.curateSel = +b.dataset.slot!; paint(); (wrap.querySelector(`[data-slot="${this.curateSel}"]`) as HTMLElement)?.focus(); }));
+      wrap.querySelectorAll<HTMLButtonElement>('[data-item]').forEach(b => b.addEventListener('click', () => {
+        if (this.curateSel == null) return;
+        this.cardDo({ type: 'card.wall.set', slot: this.curateSel, item: b.dataset.item || null }, true);
+        paint();
+      }));
+    };
+    if (this.curateSel == null) this.curateSel = 0;
+    paint();
+    this.openModal(t.card.curate, wrap);
+  }
+
   /* ---------------- modaler ---------------- */
   private openModal(title: string, body: Node) {
     this.ui.mtitle.textContent = title;
@@ -840,19 +1078,40 @@ ${(['hunger', 'mood', 'hygiene', 'energy', 'health'] as const).map(k => `<div cl
     this.openModal(this.t.feedTitle, g);
   }
 
-  private openArchive() {
+  private openArchive(tab: 'stickers' | 'pieces' | 'stamps' = 'stickers') {
     if (!this.S) return;
+    const S = this.S, t = this.t, rw = this.rewards();
     const wrap = document.createElement('div');
-    const t = this.t;
-    const tile = (owned: boolean, label: string, art?: string) =>
-      `<div class="sticker${owned ? ' owned' : ''}">${owned && art ? `<img src="${this.assetBase}graffiti/${art}.png" alt="">` : ''}<span>${label}</span></div>`;
-    let h = `<div class="stickers">${BOND_STICKERS.map(s => tile(this.S!.stickers.includes(s.id), this.S!.stickers.includes(s.id) ? t.stickers[s.id] : t.bondN(s.bond), STICKER_ART[s.id])).join('')}</div>`;
-    const items = this.unlockRules?.items || [];
-    if (items.length) {
-      h += `<div class="sec">${t.fromShop}</div><div class="stickers">${items.map(u => tile(this.S!.unlocks.includes(u.id), this.S!.unlocks.includes(u.id) ? u.label[this.langCode] : t.locked, u.art)).join('')}</div>`;
+    const pressed = new Set<string>();
+    for (const p of S.card.pieces) { const r = ruleFor(p, this.piecesFile); if (r.pressed) r.stickers.forEach(x => pressed.add(x)); }
+    const tile = (owned: boolean, label: string, art?: string, press = false) =>
+      `<div class="sticker${owned ? ' owned' : ''}" style="position:relative">${owned && art ? `<img src="${this.assetBase}graffiti/${art}.png" alt="">` : ''}<span>${label}</span>${press ? `<i class="pressed">${t.card.pressed}</i>` : ''}</div>`;
+    const tabs = `<div class="tabs" role="tablist">${(['stickers', 'pieces', 'stamps'] as const).map(k => `<button type="button" role="tab" data-tab="${k}" aria-selected="${k === tab}">${t.card.tabs[k]}</button>`).join('')}</div>`;
+    let h = tabs;
+    if (tab === 'stickers') {
+      h += `<div class="stickers">${BOND_STICKERS.map(s => tile(S.stickers.includes(s.id), S.stickers.includes(s.id) ? t.stickers[s.id] : t.bondN(s.bond), STICKER_ART[s.id], pressed.has(s.id))).join('')}</div>`;
+      const items = this.unlockRules?.items || [];
+      if (items.length) h += `<div class="sec">${t.fromShop}</div><div class="stickers">${items.map(u => tile(S.unlocks.includes(u.id), S.unlocks.includes(u.id) ? u.label[this.langCode] : t.locked, u.art)).join('')}</div>`;
+    } else if (tab === 'pieces') {
+      if (!rw?.abilities.has('drawers')) h += `<p>${t.card.noDrawers}</p>`;
+      else {
+        const room = this.roomsFile?.rooms.find(r => r.id === rw.room);
+        const n = Math.max(S.card.pieces.length, room?.drawers ? room.drawers.cols * room.drawers.rows : 6, 6);
+        h += `<div class="drawers">${Array.from({ length: n }, (_, i) => { const p = S.card.pieces[i]; return p ? `<button type="button" data-piece="${i}" aria-label="${(p.title || p.key).toUpperCase()}"><i></i>${p.number ? p.number.toUpperCase() : String(i + 1).padStart(3, '0')}</button>` : `<button type="button" class="empty" disabled aria-label="${t.card.empty}"><i></i></button>`; }).join('')}</div>`;
+        if (!S.card.pieces.length) h += `<p style="margin-top:8px">${t.card.noPieces}</p>`;
+        h += `<div data-ui2="platebox" style="margin-top:10px"></div>`;
+      }
+    } else {
+      h += S.card.openings.length ? `<div class="stamps">${S.card.openings.map(o => `<span>${t.card.opening} · ${fmtDate(o.at)}</span>`).join('')}</div>` : `<p>${t.card.noStamps}</p>`;
     }
     wrap.innerHTML = h;
+    wrap.querySelectorAll<HTMLButtonElement>('[data-tab]').forEach(b => b.addEventListener('click', () => this.openArchive(b.dataset.tab as any)));
+    wrap.querySelectorAll<HTMLButtonElement>('[data-piece]').forEach(b => b.addEventListener('click', () => {
+      const p = S.card.pieces[+b.dataset.piece!];
+      (wrap.querySelector('[data-ui2="platebox"]') as HTMLElement).innerHTML = plateHTML(p, ruleFor(p, this.piecesFile), this.assetBase, t, true);
+    }));
     this.openModal(t.archiveTitle, wrap);
+    (wrap.querySelector(`[data-tab="${tab}"]`) as HTMLElement)?.focus();
   }
 
   private openSave() {
@@ -866,6 +1125,8 @@ ${(['hunger', 'mood', 'hygiene', 'energy', 'health'] as const).map(k => `<div cl
     wrap.querySelector('[data-x="load"]')!.addEventListener('click', () => {
       const s = decodeSave(ta.value, this.now());
       if (!s) { this.sound.play('sad'); ta.value = t.invalid; return; }
+      // Kortet (rum, plader) følger aldrig med en gem-kode; kontoens eget kort bevares.
+      s.card = this.S!.card;
       this.S = catchUp(s, this.now(), this.rng).state;
       this.persist(); this.closeModal(); this.render(); this.sound.play('jingle');
       this.say(t.welcome, ['heart']);
@@ -886,6 +1147,8 @@ ${(['hunger', 'mood', 'hygiene', 'energy', 'health'] as const).map(k => `<div cl
       date: `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}.${d.getFullYear()}`,
       dayLabel: `${t.log.day} ${Math.floor((this.now() - this.S.born) / (24 * HOUR)) + 1}`, bond: `${t.bond} ${this.S.bond}`,
       line: intent.bubble?.text || '…', figure: this.figureStill(),
+      seal: this.rewards()?.seal || null,
+      layout: this.rewards()?.abilities.has('log-inverted') ? 'inverted' : this.rewards()?.abilities.has('log-edition') ? 'edition' : 'standard',
     });
     const url = canvas.toDataURL('image/png');
     (wrap.querySelector('img') as HTMLImageElement).src = url;

@@ -30,6 +30,9 @@ export function attachInnerBridge(el: MascotLike, opts: { targetOrigin?: string;
     if (typeof d === 'string') { try { d = JSON.parse(d); } catch { return; } }
     if (!isBridgeMessage(d)) return;
     if (opts.targetOrigin && opts.targetOrigin !== '*' && e.origin !== opts.targetOrigin) return;
+    // 1.1: hvidliste over oprindelser fra configure.trustedOrigins (gælder fra og med beskeden efter den der satte den).
+    const allow: string[] = (el as any).trustedOrigins || [];
+    if (allow.length && e.origin && !allow.includes(e.origin)) return;
     if (d.type === 'configure') el.configure((d.payload || {}) as Partial<HostConfig>);
     else if ((HOST_EVENT_TYPES as readonly string[]).includes(d.type)) el.host({ type: d.type, payload: d.payload } as HostEvent);
   };

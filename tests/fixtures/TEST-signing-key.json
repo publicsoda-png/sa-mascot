@@ -1,0 +1,14 @@
+{
+ "note": "TEST-NØGLE — kun til mock og tests. Ikke en hemmelighed; aldrig i produktion.",
+ "jwk": {
+  "key_ops": [
+   "sign"
+  ],
+  "ext": true,
+  "kty": "EC",
+  "x": "l4o1GXoSqIkCrIeTmhZplFvNqJJsSd-AbR8GtQ-w13Q",
+  "y": "XuNyRfsvWnwvnUSM7cOXE7h40BNoycKaTMTC1M_0AkM",
+  "crv": "P-256",
+  "d": "7u0hHHWc7OCqCMOh6J3vzYhYLA04sR4OxvXbZikcTO8"
+ }
+}

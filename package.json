@@ -19,7 +19,8 @@
     "e2e": "playwright test",
     "atlas": "node tools/atlas.mjs",
     "rig": "node tools/rig-udtraek.mjs",
-    "bank": "node tools/bank-tjek.mjs"
+    "bank": "node tools/bank-tjek.mjs",
+    "rewards": "node tools/rewards-tjek.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.2",

@@ -1,4 +1,6 @@
 import { HOUR, type StatKey } from './rules';
+import { freshCard, type CardState } from '../rewards/types';
+import { migrateCard } from '../rewards/card';
 
 export type Stage = 'egg' | 'alive' | 'dead' | 'gone';
 
@@ -49,6 +51,8 @@ export interface MascotState {
   careDays: string[];
   mem: MascotMemory;
   sound: boolean;
+  /** Kontrakt 1.1: kortet fra værten (rum, plader, stempler). Overlever runaway og nyt æg. */
+  card: CardState;
 }
 
 export function freshMemory(): MascotMemory {
@@ -66,7 +70,7 @@ export function freshState(now: number): MascotState {
     stash: { archive: false, kiosk: false }, chillUntil: 0,
     sleepStart: null, sleepDur: 0, awakeUntil: 0,
     stickers: [], unlocks: [], lastPoop: now, eggTaps: 0, pokes: [],
-    milestones: [], careDays: [], mem: freshMemory(), sound: true,
+    milestones: [], careDays: [], mem: freshMemory(), sound: true, card: freshCard(),
   };
 }
 
@@ -116,6 +120,7 @@ export function migrate(raw: unknown, now: number): MascotState | null {
     s.careDays = Array.isArray(o.careDays) ? o.careDays : [];
     s.mem = { ...freshMemory(), ...(o.mem || {}) };
     if (typeof o.diedAt === 'number') s.diedAt = o.diedAt;
+    s.card = migrateCard(o.card);
   } else if (typeof o.diedAt === 'number') s.diedAt = o.diedAt;
   // Sikring: en søvnsession der er urimeligt lang afkortes.
   if (s.sleepDur > 9 * HOUR) s.sleepDur = 9 * HOUR;

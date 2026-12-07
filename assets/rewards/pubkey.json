@@ -1,0 +1,14 @@
+{
+ "note": "TEST-nøgle. Erstattes af sa-cores offentlige nøgle.",
+ "test": true,
+ "jwk": {
+  "key_ops": [
+   "verify"
+  ],
+  "ext": true,
+  "kty": "EC",
+  "x": "l4o1GXoSqIkCrIeTmhZplFvNqJJsSd-AbR8GtQ-w13Q",
+  "y": "XuNyRfsvWnwvnUSM7cOXE7h40BNoycKaTMTC1M_0AkM",
+  "crv": "P-256"
+ }
+}

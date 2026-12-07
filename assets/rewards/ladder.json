@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "roomsFollow": "peak",
+  "guest": { "room": "street", "wallSlots": 3 },
+  "tiers": [
+    { "index": 1, "room": "front-desk", "seal": { "numeral": "I", "ring": 0 }, "wallSlots": 5, "abilities": ["drawers", "stamp"] },
+    { "index": 2, "room": "reading-room", "seal": { "numeral": "II", "ring": 0.25 }, "wallSlots": 8, "abilities": ["night-lamp", "opening-time", "log-edition"] },
+    { "index": 3, "room": "stacks", "seal": { "numeral": "III", "ring": 0.5 }, "wallSlots": 12, "abilities": ["patrol"] },
+    { "index": 4, "room": "vault", "seal": { "numeral": "IV", "ring": 1 }, "wallSlots": 16, "abilities": ["vault-door", "log-inverted"], "invitationOnly": true }
+  ]
+}

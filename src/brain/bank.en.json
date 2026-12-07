@@ -522,6 +522,76 @@
    "I WAS POKED {n} TIMES~question",
    "A BUSY DAY IN THE ARCHIVE~archive,star",
    "FED, CLEAN, HAPPY. FILED~sparkle,archive"
+  ],
+  "room_new": [
+   "A NEW ROOM. MINE NOW~home,sparkle",
+   "THE KEY TURNED~home,exclaim",
+   "DEEPER INTO THE ARCHIVE~archive,sparkle",
+   "LOOK AT THESE WALLS~home,heart",
+   "NEW ROOM SMELL~home,sparkle",
+   "I WILL LIVE HERE NOW~home,heart",
+   "MORE SHELVES. MORE ME~archive,star",
+   "THE DOOR WAS OPEN~home,question",
+   "QUIET IN HERE. NICE~home,cloud",
+   "I HEAR AN ECHO~home,exclaim",
+   "CARD SAYS COME IN~archive,sparkle",
+   "MOVING THE STICKERS IN~sticker,home"
+  ],
+  "piece_new": [
+   "FILED. STAMPED. MINE~archive,sparkle",
+   "A NEW PLATE IN THE DRAWER~archive,star",
+   "INTO THE ARCHIVE IT GOES~archive,box",
+   "STAMP. DATE. DONE~archive,exclaim",
+   "THAT ONE GETS A NUMBER~archive,star",
+   "DRAWER IS HAPPY~archive,heart",
+   "ARCHIVED WITH CARE~archive,heart",
+   "I WROTE THE DATE ON IT~archive,clock",
+   "NEAT. VERY NEAT~archive,sparkle",
+   "THE DRAWER CLICKED SHUT~archive,exclaim",
+   "A PIECE OF THE ARCHIVE~archive,sparkle",
+   "I WILL GUARD IT~archive,star"
+  ],
+  "opening_stamp": [
+   "I WAS THERE~clock,sparkle",
+   "STAMPED THE DATE~clock,archive",
+   "THE DOORS OPENED~drop,exclaim",
+   "REMEMBER THIS DAY~clock,heart",
+   "ONE MORE STAMP~archive,star",
+   "WE SAW IT OPEN~drop,sparkle",
+   "DATE IN THE BOOK~clock,archive",
+   "THAT WAS LOUD~drop,exclaim",
+   "STAMP. KEEPING IT~archive,heart",
+   "OPENING DAY~drop,star",
+   "WE MADE IT ON TIME~clock,sparkle",
+   "THE ARCHIVE WOKE UP~drop,sun"
+  ],
+  "opening_time": [
+   "YOUR CARD OPENS {time}~clock,exclaim",
+   "{time}. YOUR DOOR~clock,home",
+   "SEE YOU AT {time}~clock,heart",
+   "{time} ON YOUR CARD~clock,archive",
+   "DOORS FOR YOU AT {time}~clock,drop",
+   "WAITING FOR {time}~clock,dots",
+   "{time}. I SET A NOTE~clock,star",
+   "YOUR TIME IS {time}~clock,sparkle",
+   "AT {time} WE LOOK~clock,question",
+   "{time}. KEEPING WATCH~clock,moon",
+   "CARD SAYS {time}~clock,archive",
+   "{time}. BE THERE~clock,exclaim"
+  ],
+  "card_lower": [
+   "ROOMS STAY. ALL GOOD~home,heart",
+   "STILL HOME. STILL ME~home,heart",
+   "THE WALLS ARE STILL HERE~home,sparkle",
+   "NOTHING MOVED. RELAX~home,cloud",
+   "SAME ROOMS. SAME FRIEND~home,heart",
+   "I KEPT THE KEYS~home,star",
+   "CARE NEVER CHANGES~heart,sparkle",
+   "WE ARE FINE HERE~home,heart",
+   "STICKERS STILL ON THE WALL~sticker,heart",
+   "STILL YOUR MASCOT~heart,star",
+   "ALL ROOMS KEPT~home,sparkle",
+   "EVERYTHING STAYS~archive,heart"
   ]
  }
 }

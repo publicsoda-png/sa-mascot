@@ -23,6 +23,8 @@ const BODY: Record<string, { pose?: PoseId; gesture?: GestureId; emote?: EmoteId
   drop_opened: { gesture: 'jump', emote: 'exclaim' }, cart_changed: { pose: 'lookup', emote: 'question' }, quiet_app: { emote: 'zzz' },
   hatched: { pose: 'hatch', emote: 'sparkle' }, egg: {}, cured: { gesture: 'jump', emote: 'sparkle' }, milestone: { pose: 'cheer', emote: 'sparkle' },
   revived: { emote: 'question' }, gone: {}, log: {},
+  room_new: { pose: 'lookup', emote: 'sparkle' }, piece_new: { pose: 'cheer', emote: 'sparkle' }, opening_stamp: { gesture: 'nod', emote: 'sparkle' },
+  opening_time: { pose: 'lookup', emote: 'clock' }, card_lower: { gesture: 'nod', emote: 'heart' },
 };
 
 export const SITUATIONS = Object.keys(BODY);

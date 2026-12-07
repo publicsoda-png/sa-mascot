@@ -30,13 +30,15 @@ export class LocalStorageAdapter implements StorageAdapter {
         } catch { res(null); }
       });
     }
-    if (!v) v = readLS(this.key);
+    // localStorage skrives synkront ved hver gemning; IndexedDB kan halte (fx ved hurtig genindlæsning). Nyeste vinder.
+    const ls = readLS(this.key) as { lastSeen?: number } | null;
+    if (!v || (ls && (ls.lastSeen || 0) > ((v as any).lastSeen || 0))) v = ls ?? v;
     if (!v && this.key === STATE_KEY) v = readLS(LEGACY_KEY);
     return v;
   }
   async save(state: unknown): Promise<void> {
-    const db = await this.db;
     try { localStorage.setItem(this.key, JSON.stringify(state)); } catch { /* fuld eller privat tilstand */ }
+    const db = await this.db;
     if (!db) return;
     await new Promise<void>(res => {
       try {
@@ -67,5 +69,7 @@ export function mergeStates(a: MascotState | null, b: MascotState | null): Masco
   out.stickers = [...new Set([...a.stickers, ...b.stickers])];
   out.unlocks = [...new Set([...a.unlocks, ...b.unlocks])];
   out.milestones = [...new Set([...a.milestones, ...b.milestones])];
+  // Kortet (rum, plader) flettes aldrig: kontoens kort gælder (b = konto).
+  if (b.card) out.card = structuredClone(b.card);
   return out;
 }

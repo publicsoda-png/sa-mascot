@@ -202,7 +202,7 @@ export function apply(state: MascotState, action: Action, now: number, rng: Rng)
       if (s.stage !== 'dead' && s.stage !== 'gone') break;
       // Nyt æg. BOND og stats nulstilles; alt låst op af køb/level bliver (plan §5.4).
       const n = freshState(now);
-      n.unlocks = s.unlocks; n.sound = s.sound; n.mem = s.mem; n.milestones = s.milestones;
+      n.unlocks = s.unlocks; n.sound = s.sound; n.mem = s.mem; n.milestones = s.milestones; n.card = s.card;
       ev.push({ type: 'revived', at: now });
       return { state: n, events: ev };
     }

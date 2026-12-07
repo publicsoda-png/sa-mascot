@@ -105,3 +105,20 @@ test('mini: OPEN beder værten om at navigere; peek har ingen HUD', async ({ pag
   expect(peekText).toBe('');
   await expect(page.locator('sa-mascot[mode="peek"] .act')).toHaveCount(0);
 });
+
+for (const kind of ['direct', 'iframe'] as Kind[]) {
+  test(`kontrakt 1.1 · ${kind}: mascot:ready har minor 1; entitlements.changed åbner rum; v1.0-felter uændrede`, async ({ page }) => {
+    await open(page, kind);
+    const r = await received(page, 'mascot:ready');
+    expect(r[0].detail).toMatchObject({ contract: 1, minor: 1 });
+    const ctx = await inner(page, kind);
+    await ctx.evaluate(() => (document.querySelector('sa-mascot') as any).debug.setState({ stage: 'alive' }));
+    await page.evaluate(() => {
+      const d = (window as any).demo;
+      d.actions.login();
+      d.send({ type: 'entitlements.changed', payload: { entitlements: { v: 1, issuedAt: new Date().toISOString(), level: { index: 2, name: 'READER', peakIndex: 3 }, pieces: [], openings: [] } } });
+    });
+    await expect.poll(async () => (await st(ctx)).card.peakIndex).toBe(3);
+    expect((await st(ctx)).card.levelName).toBe('READER');
+  });
+}

@@ -117,3 +117,30 @@ describe('brand-værn', () => {
     }
   });
 });
+
+describe('brand-værn · kontrakt 1.1 (kortet åbner rum)', () => {
+  const WORDS = /\b(DISCOUNT|RABAT|POINTS?|WIN|VIND|PRIZE|PRÆMIE|FREE|GRATIS|LUCKY|BUY|KØB|KØBE|LOST|TABT|EXPIRED|UDLØBET)\b|%/;
+  const strings = (o: any): string[] => Object.values(o).flatMap(v => (typeof v === 'string' ? [v] : typeof v === 'function' ? [String(v('X'))] : v && typeof v === 'object' ? strings(v) : []));
+  it('nye tekster (THE CARD, rum, ceremonier) bruger ingen præmie-/købsord', () => {
+    for (const l of ['en', 'da'] as const) for (const s of strings(TEXT[l].card)) expect(s, `${l}: ${s}`).not.toMatch(WORDS);
+  });
+  it('nye replikker (room_new, piece_new, opening_stamp, opening_time, card_lower) bruger ingen præmie-/købsord; ≥12 pr. sprog', async () => {
+    for (const l of ['en', 'da']) {
+      const b = JSON.parse(read(join(ROOT, `src/brain/bank.${l}.json`)));
+      for (const sit of ['room_new', 'piece_new', 'opening_stamp', 'opening_time', 'card_lower']) {
+        expect(b.lines[sit].length, `${l}/${sit}`).toBeGreaterThanOrEqual(12);
+        for (const line of b.lines[sit]) expect(line.split('~')[0], `${l}/${sit}`).not.toMatch(WORDS);
+      }
+    }
+  });
+  it('levelnavne og rumnavne sættes aldrig i blackletter (.brandline/.monogram kun i brandlinjen)', () => {
+    const rooms = read(join(ROOT, 'src/ui/rooms.ts'));
+    expect(rooms).not.toMatch(/brandline|monogram|FONT_FAMILY|Blackletter/);
+    const el = read(join(ROOT, 'src/ui/element.ts'));
+    for (const m of el.matchAll(/class="brandline"[^>]*>([^<]*)</g)) expect(m[1]).toMatch(/\$\{t\.brand\}|SENSE ARCHIVES/);
+  });
+  it('ingen grænsetal fra appen i MASCOT (pladsholdere 100/200 kr., vinduer) i tekster eller tabeller', () => {
+    const files = ['src/ui/text.ts', 'assets/rewards/ladder.json', 'assets/rewards/rooms.json', 'assets/rewards/pieces.json'].map(f => read(join(ROOT, f)));
+    for (const s of files) expect(s).not.toMatch(/\b\d+\s*(KR|DKK|MIN)\b|GRÆNSE|THRESHOLD/i);
+  });
+});

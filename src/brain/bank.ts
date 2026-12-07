@@ -22,9 +22,9 @@ export function parseBank(f: BankFile): Bank {
   return { lang: f.lang, bySit, all };
 }
 
-export type Vars = Partial<Record<'d' | 'h' | 'n' | 'food' | 'score' | 'bond', string | number>>;
+export type Vars = Partial<Record<'d' | 'h' | 'n' | 'food' | 'score' | 'bond' | 'time', string | number>>;
 /** Værste-fald-værdier til længdetjek af skabeloner. */
-export const MAX_VARS: Required<Vars> = { d: 999, h: 999, n: 9999, food: 'COOKIE', score: 999, bond: 10 };
+export const MAX_VARS: Required<Vars> = { d: 999, h: 999, n: 9999, food: 'COOKIE', score: 999, bond: 10, time: '23:59' };
 
 export function fill(text: string, vars: Vars): string | null {
   let ok = true;

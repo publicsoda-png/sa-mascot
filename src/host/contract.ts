@@ -3,6 +3,8 @@
  * Ændringer kræver en linje i docs/BESLUTNINGER.md og et nyt versionsnummer.
  */
 export const CONTRACT_VERSION = 1 as const;
+/** Kontrakt 1.1 (07-12-2026): kun valgfri tilføjelser til level-belønninger. Tråden bærer stadig v:1. */
+export const CONTRACT_MINOR = 1 as const;
 export const NS = 'sa-mascot' as const;
 
 export type Mode = 'full' | 'mini' | 'peek';
@@ -20,19 +22,52 @@ export interface StorageAdapter {
   subscribe?(cb: (state: unknown) => void): () => void;
 }
 
+/** 1.1 — et level som appen kender det. Navnet kommer altid fra værten. */
+export interface LevelInfo { index: number; name: string; invitationOnly?: boolean }
+
+/** 1.1 — et indlemmet stykke. Ingen kundedata. */
+export interface PieceRef {
+  key: string;
+  orderRef: string;
+  at: string;
+  number?: string;
+  title?: string;
+  colorway?: string;
+  category?: string;
+  /** Reserveret; bruges ikke i v1.1 (ingen produktfotos på pladerne). */
+  image?: string;
+}
+
+/** 1.1 — hele sandheden om kortet fra serveren. Erstatter, opdaterer ikke. */
+export interface Entitlements {
+  v: 1;
+  issuedAt: string;
+  level: { index: number; name: string; peakIndex: number };
+  pieces: PieceRef[];
+  openings: { id: string; at: string }[];
+  yourOpensAt?: string | null;
+  /** Reserveret, bruges ikke. */
+  teaser?: null;
+  /** ES256 (P-256, SHA-256) over kanonisk JSON uden sig, base64url. Valgfri for betroet indlejring. */
+  sig?: string;
+}
+
 export interface HostConfig {
   account: { id: string | null; ageConfirmed: boolean };
-  level: { index: number; name: string };
+  level: { index: number; name: string; peakIndex?: number };
+  /** 1.1 — hele level-listen fra appens /config (til THE CARD). */
+  levels?: LevelInfo[];
   unlocks: Unlock[];
   storage?: StorageAdapter;
   brain: { endpoint: string | null };
   features: { minigames: boolean; quest: 'safe' | 'off'; death: 'runaway' | 'reset' };
   /**
-   * Udvidelsespunkt (additivt, v1-kompatibelt): rettigheder fra appens level/konto, fx kosmetik i MASCOT-rummet.
-   * Ukendte nøgler ignoreres. Se docs/KONTRAKT.md §Udvidelser og LEVEL-BELONNINGER-PLAN.md, når den findes.
+   * 1.1 — rettigheder fra appens kort (level, højeste level, indlemmede stykker, åbninger).
    * Retningen er altid vært → MASCOT; MASCOT giver aldrig noget af værdi tilbage.
    */
-  entitlements?: { id: string; kind?: string; source?: string }[];
+  entitlements?: Entitlements;
+  /** 1.1 — oprindelser broen accepterer (tom/udeladt = alle; kun relevant i iframe/WebView). */
+  trustedOrigins?: string[];
 }
 
 export const DEFAULT_CONFIG: HostConfig = {
@@ -53,18 +88,19 @@ export type HostEvent =
   | { type: 'drop.upcoming'; payload: { startsAt: string } }
   | { type: 'drop.opened'; payload: Record<string, never> | undefined }
   | { type: 'cart.changed'; payload: { count: number } }
-  | { type: 'app.visibility'; payload: { visible: boolean } };
+  | { type: 'app.visibility'; payload: { visible: boolean } }
+  | { type: 'entitlements.changed'; payload: { entitlements: Entitlements } };
 
 export const HOST_EVENT_TYPES = [
   'account.changed', 'level.changed', 'unlocks.changed', 'order.paid', 'order.refunded',
-  'drop.upcoming', 'drop.opened', 'cart.changed', 'app.visibility',
+  'drop.upcoming', 'drop.opened', 'cart.changed', 'app.visibility', 'entitlements.changed',
 ] as const;
 
 export type NavTarget = 'drops' | 'product' | 'account';
 
 /** MASCOT → vært (CustomEvent på elementet + samme navn over broen). */
 export interface MascotEventMap {
-  'mascot:ready': { version: string; contract: number };
+  'mascot:ready': { version: string; contract: number; minor?: number };
   'mascot:state': { stage: string; mood: string; needs: string[]; bond: number };
   /** Bedrift uden værdi. Værten må ALDRIG give level, rabat, adgang eller varer for den. */
   'mascot:milestone': { id: string };

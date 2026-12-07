@@ -522,6 +522,76 @@
    "JEG BLEV PRIKKET {n} GANGE~question",
    "TRAVL DAG I ARKIVET~archive,star",
    "MÆT, REN, GLAD. ARKIVERET~sparkle,archive"
+  ],
+  "room_new": [
+   "ET NYT RUM. MIT NU~home,sparkle",
+   "NØGLEN DREJEDE~home,exclaim",
+   "DYBERE IND I ARKIVET~archive,sparkle",
+   "SE DE VÆGGE~home,heart",
+   "DUFTER AF NYT RUM~home,sparkle",
+   "HER BOR JEG NU~home,heart",
+   "FLERE HYLDER. MERE MIG~archive,star",
+   "DØREN STOD ÅBEN~home,question",
+   "STILLE HERINDE. RART~home,cloud",
+   "DER ER EKKO~home,exclaim",
+   "KORTET SIGER KOM IND~archive,sparkle",
+   "STICKERNE FLYTTER MED~sticker,home"
+  ],
+  "piece_new": [
+   "ARKIVERET. STEMPLET. MIN~archive,sparkle",
+   "EN NY PLADE I SKUFFEN~archive,star",
+   "IND I ARKIVET~archive,box",
+   "STEMPEL. DATO. FÆRDIG~archive,exclaim",
+   "DEN FÅR ET NUMMER~archive,star",
+   "SKUFFEN ER GLAD~archive,heart",
+   "ARKIVERET MED OMHU~archive,heart",
+   "JEG SKREV DATOEN PÅ~archive,clock",
+   "PÆNT. MEGET PÆNT~archive,sparkle",
+   "SKUFFEN KLIKKEDE I~archive,exclaim",
+   "ET STYKKE AF ARKIVET~archive,sparkle",
+   "JEG PASSER PÅ DEN~archive,star"
+  ],
+  "opening_stamp": [
+   "JEG VAR DER~clock,sparkle",
+   "DATOEN ER STEMPLET~clock,archive",
+   "DØRENE ÅBNEDE~drop,exclaim",
+   "HUSK DENNE DAG~clock,heart",
+   "ET STEMPEL MERE~archive,star",
+   "VI SÅ DET ÅBNE~drop,sparkle",
+   "DATO I BOGEN~clock,archive",
+   "DET VAR HØJT~drop,exclaim",
+   "STEMPEL. DEN BEHOLDER JEG~archive,heart",
+   "ÅBNINGSDAG~drop,star",
+   "VI NÅEDE DET~clock,sparkle",
+   "ARKIVET VÅGNEDE~drop,sun"
+  ],
+  "opening_time": [
+   "DIT KORT ÅBNER {time}~clock,exclaim",
+   "{time}. DIN DØR~clock,home",
+   "VI SES {time}~clock,heart",
+   "{time} PÅ DIT KORT~clock,archive",
+   "DØRE FOR DIG KL. {time}~clock,drop",
+   "VENTER PÅ {time}~clock,dots",
+   "{time}. JEG HAR EN NOTE~clock,star",
+   "DIN TID ER {time}~clock,sparkle",
+   "KL. {time} KIGGER VI~clock,question",
+   "{time}. JEG HOLDER VAGT~clock,moon",
+   "KORTET SIGER {time}~clock,archive",
+   "{time}. VÆR DER~clock,exclaim"
+  ],
+  "card_lower": [
+   "RUMMENE BLIVER. ALT GODT~home,heart",
+   "STADIG HJEMME. STADIG MIG~home,heart",
+   "VÆGGENE ER HER ENDNU~home,sparkle",
+   "INTET FLYTTET. SLAP AF~home,cloud",
+   "SAMME RUM. SAMME VEN~home,heart",
+   "JEG BEHOLDT NØGLERNE~home,star",
+   "PLEJE ÆNDRER INTET~heart,sparkle",
+   "VI HAR DET FINT HER~home,heart",
+   "STICKERNE HÆNGER ENDNU~sticker,heart",
+   "STADIG DIN MASCOT~heart,star",
+   "ALLE RUM BEHOLDT~home,sparkle",
+   "ALT BLIVER~archive,heart"
   ]
  }
 }
