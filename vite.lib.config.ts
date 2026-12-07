@@ -8,6 +8,7 @@ export default defineConfig({
     outDir: resolve(__dirname, 'dist/lib'),
     emptyOutDir: true,
     sourcemap: false,
+    minify: true,
     lib: {
       entry: { 'sa-mascot': resolve(__dirname, 'src/index.ts'), react: resolve(__dirname, 'src/react/index.tsx') },
       formats: ['es'],

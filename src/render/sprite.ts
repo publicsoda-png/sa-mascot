@@ -85,7 +85,9 @@ export class SpriteRenderer implements Renderer {
     host.appendChild(this.root);
     loadLegacyMeta(this.opts.assetBase).then(m => {
       if (this.destroyed) return;
-      this.meta = m; this.apply(); this.preload();
+      this.meta = m; this.apply();
+      // Resten af arkene hentes i baggrunden efter første visning (prioriteret, sekventielt).
+      setTimeout(() => this.preload(), 2500);
     }).catch(() => { /* stills virker stadig via standardstier */ this.apply(); });
     this.apply();
   }

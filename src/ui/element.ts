@@ -21,7 +21,8 @@ import { renderLog } from './log';
 import { STATE_KEY } from '../core/state';
 
 export const VERSION = '2.0.0';
-const DEV = !!(import.meta as any).env?.DEV;
+const DEV = import.meta.env.DEV;
+import { installDebug, devClockOffset } from './debug';
 
 const GRAFFITI = ['g_sa', 'g_spray', 'g_1312', 'g_flag', 'g_rrr', 'g_vitruv'];
 const GRAF_POS = [
@@ -105,7 +106,7 @@ export class SaMascotElement extends HTMLElement {
     this.reduced = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.brain = new Brain({ lang: this.langCode, seed: seedFrom(String(Date.now())), endpoint: this.cfg.brain.endpoint, sessionId: Math.random().toString(36).slice(2, 10), now: () => this.now() });
     loadFont(this.assetBase);
-    if (DEV) this.installDebug();
+    if (DEV) installDebug(this);
     this.boot();
   }
 
@@ -194,9 +195,7 @@ export class SaMascotElement extends HTMLElement {
     let s = migrate(raw, this.now());
     const fresh = !s;
     if (!s) s = freshState(this.now());
-    if (DEV) {
-      try { const q = new URLSearchParams(location.search).get('mascot_now'); if (q) { const t = Date.parse(q); if (!isNaN(t)) this.offset = t - Date.now(); } } catch { /* */ }
-    }
+    if (DEV) this.offset = devClockOffset();
     const awayMs = Math.max(0, this.now() - s.lastSeen);
     const neglectBefore = s.mem.counts.neglectedHours;
     const r = catchUp(s, this.now(), this.rng);
@@ -903,29 +902,6 @@ ${(['hunger', 'mood', 'hygiene', 'energy', 'health'] as const).map(k => `<div cl
     });
   }
 
-  /* ---------------- testkrog (kun udviklingsbyg) ---------------- */
-  private installDebug() {
-    this.debug = {
-      advance: (ms: number) => { this.offset += ms; this.tick(); },
-      setNow: (iso: string) => { this.offset = Date.parse(iso) - Date.now(); this.tick(); },
-      now: () => this.now(),
-      get state() { return null; },
-      getState: () => structuredClone(this.S),
-      setState: (patch: Partial<MascotState> & { stats?: Partial<MascotState['stats']> }) => {
-        if (!this.S) return;
-        this.S = { ...this.S, ...patch, stats: { ...this.S.stats, ...(patch.stats || {}) } } as MascotState;
-        this.persist(); this.render();
-      },
-      game: (k: GameKind) => this.play(k),
-      overlay: () => this.overlay,
-      brain: () => this.brain,
-      renderer: () => this.renderer,
-      unbusy: () => { this.busy = false; },
-      react: (sit: string) => this.react(sit),
-      moment: (sit: string) => this.moment(sit, 0),
-      log: () => this.openLog(),
-    };
-  }
 }
 
 export function define(tag = 'sa-mascot') {
