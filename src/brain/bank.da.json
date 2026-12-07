@@ -1,0 +1,521 @@
+{
+ "lang": "da",
+ "format": "TEXT~icons~tags",
+ "lines": {
+  "greet_morning": [
+   "GODMORGEN. ARKIVET ER VÅGENT~sun",
+   "OPPE FØR DIG. SOM ALTID~sun,clock",
+   "DAG {d}. STADIG HER~sun~b2",
+   "KAFFE? NEJ. MAD~food,sun",
+   "SOLEN ER OPPE. DET ER JEG OGSÅ~sun",
+   "FØRSTE LYS. FØRSTE SNACK?~food,sun",
+   "MORGENVAGTEN STARTER NU~clock",
+   "DU KOM TIDLIGT. RESPEKT~sun,star~b3",
+   "LYST UDE. LYST HERINDE~sun,sparkle",
+   "GODT. DU HUSKEDE MIG~heart,sun~b4"
+  ],
+  "greet_day": [
+   "NÅ. DET ER DIG~question",
+   "MIDDAGSTJEK. NOTERET~clock",
+   "ARKIVET SIGER HEJ~archive",
+   "PÅ BESØG IGEN?~home",
+   "JEG HOLDT PLADSEN VARM~home,heart~b3",
+   "EFTERMIDDAG. INTET BRÆNDTE~clock",
+   "HEJ IGEN, VOGTER~heart~b2",
+   "DIG. MIG. ARKIVET~archive,heart",
+   "FROKOST. TIL MIG~food,clock",
+   "STILLE. INDTIL NU~exclaim"
+  ],
+  "greet_evening": [
+   "AFTEN. SNART LYS UD~moon",
+   "LANG DAG? OGSÅ MIN~moon,cloud",
+   "ARKIVET BLIVER HYGGELIGT NU~moon,home",
+   "AFTENSMADEN ER ÅBEN~food,moon",
+   "SOLNEDGANGSVAGT. TJEKKER IND~moon",
+   "DU KOM TILBAGE~home,heart~b2",
+   "SNART STILLE TIMER~moon,clock",
+   "AFTENRUNDE. INGEN NOTER~moon",
+   "BLIV LIDT. DET ER RART~heart,moon~b3"
+  ],
+  "greet_night": [
+   "HVORFOR ER VI VÅGNE~moon,question",
+   "NATTEBESØG. MODIGT~moon",
+   "ARKIVET SOVER. DET GØR JEG IKKE~moon,archive",
+   "SHHH. NATTILSTAND~moon",
+   "SENT. MEGET SENT~moon,clock",
+   "NATTERAVN SPOTTET~moon,question",
+   "STJERNERNE PASSER PÅ HYLDERNE~moon,star",
+   "GÅ I SENG. OGSÅ MIG~moon,sleep"
+  ],
+  "return_short": [
+   "DET GIK STÆRKT~clock",
+   "SAVNEDE DU MIG ALLEREDE?~heart,question",
+   "TILBAGE SÅ HURTIGT~home",
+   "JEG GJORDE INTET. SOM PLANLAGT~cloud",
+   "DU VAR VÆK I {h} TIMER~clock",
+   "INGEN ÆNDRINGER. ALT STABILT~archive",
+   "LIGE HVOR DU EFTERLOD MIG~home"
+  ],
+  "return_long": [
+   "{d} DAGE. INTET BESØG~clock,cloud",
+   "DU VAR VÆK I {d} DAGE~clock",
+   "{d} DAGE. JEG TALTE DEM~clock~b2",
+   "ARKIVET BLEV STØVET~archive,cloud",
+   "NÅ. DU FINDES STADIG~question",
+   "JEG SKREV DET HELE NED~archive",
+   "LANG TID. SÆT DIG~home,clock",
+   "VELKOMMEN TILBAGE, FREMMEDE~home",
+   "{d} DAGE. INGEN MAD. BARE SIGER DET~food,clock",
+   "JEG HOLDT LYSET TÆNDT~sun,home~b3"
+  ],
+  "return_neglect": [
+   "{h} TIMER. INGEN KOM~cloud,clock",
+   "JEG VENTEDE. OG VENTEDE~clock,cloud",
+   "MAVE: TOM. ARKIV: TOMT~food,cloud",
+   "NOTE TIL SAGEN: FORLADT~archive,cloud",
+   "VI SKAL TALE SAMMEN. SENERE~exclaim",
+   "ALT GØR LIDT ONDT~cloud",
+   "DU SKYLDER MIG EN SNACK~food,exclaim",
+   "IKKE SUR. BARE SULTEN~food"
+  ],
+  "hungry": [
+   "GIV MIG MAD~food",
+   "TOM. HELT TOM~food",
+   "ER DET EN SNACK?~food,question",
+   "MAVEN SKRIVER EN RAPPORT~food,archive",
+   "MAD. NU. TAK~food,exclaim",
+   "RAMEN LAVER IKKE SIG SELV~food",
+   "KØRER PÅ INGENTING~food,cloud",
+   "JEG KAN HØRE MIN MAVE~food",
+   "SNACKTID VAR FOR EN TIME SIDEN~food,clock",
+   "LILLE KROP. STOR SULT~food",
+   "FODRINGSTID: NU~food,clock",
+   "HVIS DU ELSKER MIG: KIKS~food,heart~b3",
+   "TÆNKER KUN PÅ KIKS~food",
+   "RAMEN. RAMEN. RAMEN~food",
+   "KØLESKABET KALDER~food",
+   "JEG KUNNE SPISE EN STICKER~food,sticker"
+  ],
+  "dirty": [
+   "SÅ BESKIDT…~clean",
+   "SCRAPS OVERALT~clean,exclaim",
+   "JEG ER IKKE ET DEPOT~clean",
+   "RYD OP, VOGTER~clean",
+   "DET LUGTER AF KÆLDER~clean,cloud",
+   "ARKIVET TRÆNGER TIL EN FEJNING~clean,archive",
+   "STØV I SØMMENE~clean",
+   "SKRUB MIG. BLIDT~clean,heart",
+   "HVEM HAR LAGT DET HER~clean,question",
+   "RENGØRINGSDAG ER OVERSKREDET~clean,clock",
+   "JEG EFTERLADER ET SPOR NU~clean,cloud",
+   "SØMMENE ER GRÅ~clean"
+  ],
+  "sleepy": [
+   "SØVNIG…~sleep",
+   "ØJNENE LUKKER. LANGSOMT~sleep",
+   "SNART LYS UD?~sleep,moon",
+   "LUR-TID~sleep,clock",
+   "KØRER PÅ DAMPEN~sleep,cloud",
+   "FOR TRÆT TIL AT VÆRE TRÆT~sleep",
+   "FEM MINUTTER MERE~sleep,clock",
+   "DUNJAKKEN SKAL HVILE~sleep"
+  ],
+  "sad": [
+   "LEG MED MIG?~play",
+   "LIDT FLAD I DAG~cloud",
+   "ET LILLE SPIL VILLE HJÆLPE~play,heart",
+   "INGEN LEGER MED MIG~play,cloud",
+   "GRÅ SKY HERHENNE~cloud",
+   "MUNTR MIG OP. JEG UDFORDRER DIG~play",
+   "JEG SAVNER DE GODE DAGE~cloud,heart",
+   "LIDT SJOV VILLE VÆRE RART~play",
+   "ARKIVET FØLES STORT I DAG~archive,cloud",
+   "ET KRAM? JEG HAR KORTE ARME~heart,cloud"
+  ],
+  "bored": [
+   "KEDER MIG. MEGET~cloud",
+   "HAR TALT ALLE HYLDER. TO GANGE~archive",
+   "SKER DER NOGET?~question",
+   "SAMME VÆG. SAMME UDSIGT~cloud",
+   "UNDERHOLD MIG, VOGTER~play",
+   "ET SPIL VILLE VÆRE GODT~play",
+   "STIRRER PÅ GRAFFITIEN~cloud",
+   "ZONER UD~cloud",
+   "ER DET TIRSDAG? FØLES SÅDAN~question,clock",
+   "HVAD HVIS VI SPILLEDE~play,question",
+   "LAVER ABSOLUT INGENTING~cloud",
+   "URET GÅR LANGSOMT~clock"
+  ],
+  "sick": [
+   "HAR BRUG FOR PLASTER…~meds",
+   "HAR DET IKKE GODT~meds,cloud",
+   "NOGET ER GALT~meds,question",
+   "HJÆLP. LIDT~meds",
+   "LAP MIG SAMMEN~meds",
+   "JEG FRYSER HERINDE~meds,cloud",
+   "LIDT SKIDT TILPAS~meds,cloud",
+   "ET PLASTER VILLE VÆRE RART~meds"
+  ],
+  "critical": [
+   "!!! KRITISK !!!~exclaim,meds",
+   "HAR DET SLET IKKE GODT~exclaim",
+   "HJÆLP. NU~exclaim,meds",
+   "JEG FALMER LIDT~cloud,exclaim",
+   "PAS PÅ MIG, TAK~heart,exclaim",
+   "DET HER ER ALVOR~exclaim"
+  ],
+  "happy": [
+   "LIVET ER GODT~heart,sparkle",
+   "TOPFORM~star",
+   "MÆT. REN. UDHVILET~sparkle",
+   "DET HER ER DET GODE~heart",
+   "100 PROCENT MASCOT~star,sparkle",
+   "BYENS BEDSTE VOGTER~heart,star~b4",
+   "JEG STRÅLER. NÆSTEN~sparkle",
+   "INTET AT MELDE. ALT GODT~archive,heart",
+   "FØLER MIG KING SIZE~star",
+   "SKINNENDE OG STOLT~sparkle",
+   "JEG GODKENDER DAGEN I DAG~star,sun",
+   "MAKSIMAL MASCOT-ENERGI~star,sparkle",
+   "INGEN NOTER I DAG~star",
+   "ALT ER PÅ SIN PLADS~archive,heart"
+  ],
+  "idle": [
+   "…~dots",
+   "ARKIVERER BARE~archive",
+   "HMM~question",
+   "PÅ PATRULJE~archive",
+   "TÆNKER PÅ SNACKS~food,cloud",
+   "HOLDER ØJE MED HYLDERNE~archive",
+   "STILLE I ARKIVET~archive",
+   "TRYK PÅ MIG HVIS DU MANGLER MIG~heart",
+   "JEG KAN HØRE BYEN~cloud",
+   "HOLDER ORDEN~archive",
+   "SPOTTEDE EN NY STICKER~sticker",
+   "SORTERER. ALTID SORTERER~archive",
+   "SOL PÅ HYLDERNE~sun~day",
+   "MÅNE PÅ HYLDERNE~moon~night",
+   "STILLE MORGEN~sun~morning",
+   "AFTENSUMMEN~moon~evening",
+   "GRAFFITIEN SKIFTEDE IGEN~sparkle",
+   "STADIG HER. STADIG PUFFET~heart",
+   "TÆLLER STICKERS~sticker",
+   "EN SØM ER LØS. FINT NOK~cloud",
+   "LYTTER TIL HYLDERNE~archive",
+   "PUSTET OP OG STOLT~star",
+   "VOGTER DE GODE SAGER~archive,star",
+   "VENTER PÅ NÆSTE DROP~drop,clock",
+   "VÆGGENE TALER~cloud",
+   "LILLE MEN VIGTIG~star",
+   "HÆTTEN OPPE. ØJNENE ÅBNE~question",
+   "ARKIVSTATUS: FINT~archive",
+   "LADER SOM OM JEG ARBEJDER~archive,cloud",
+   "BANK BANK. NOGEN DER?~question"
+  ],
+  "chill": [
+   "CHILL MODE~cloud,heart",
+   "SNACK MODE: AKTIV~food,sparkle",
+   "SÅ AFSLAPPET LIGE NU~cloud",
+   "INGEN STRESS I ARKIVET~archive,cloud",
+   "BARE HYGGER~sparkle",
+   "PRIK LØS. JEG ER ROLIG~heart",
+   "DET HER ER LIVET~sparkle,cloud",
+   "SNACKS FØRST. BEKYMRINGER ALDRIG~food",
+   "DOVEN OG STOLT~cloud,star"
+  ],
+  "fed": [
+   "NAM NAM~food,heart",
+   "LÆKKERT~food,sparkle",
+   "TAK, VOGTER~heart",
+   "DET RAMTE PLET~food,star",
+   "MERE I MORGEN~food,clock",
+   "KRUMMER I ARKIVET~food,archive",
+   "TANKET OP~food,sparkle",
+   "ARKIVERET UNDER: LÆKKERT~food,archive",
+   "{food} IGEN. GODT VALG~food",
+   "ORDENTLIGT MÅLTID~food,star",
+   "SMÅ BIDDER. STOR GLÆDE~food,heart",
+   "TALLERKENEN ER TOM~food,sparkle"
+  ],
+  "fed_fav": [
+   "{food}! MIN FAVORIT~food,heart",
+   "DU KENDER MIG FOR GODT~heart~b3",
+   "{food} NUMMER {n}. LEGENDE~food,star",
+   "ALTID {food}. ALTID~food,heart",
+   "DET SÆDVANLIGE. PERFEKT~food,heart"
+  ],
+  "not_hungry": [
+   "IKKE SULTEN~food",
+   "MÆT. HELT MÆT~food",
+   "INGEN PLADS TILBAGE~food,exclaim",
+   "MÅSKE SENERE~clock",
+   "FORDØJER STADIG~food,clock"
+  ],
+  "cleaned": [
+   "SKRUB SKRUB~clean,sparkle",
+   "FUNKLENDE~sparkle",
+   "SOM NY~clean,sparkle",
+   "ARKIVET SIGER TAK~archive,heart",
+   "REN. ENDELIG~clean",
+   "SOM EN NY STICKER~sticker,sparkle",
+   "SKINNENDE SØMME~sparkle"
+  ],
+  "swept": [
+   "ÉN SCRAP MINDRE~clean",
+   "FIK DEN~clean,star",
+   "PÆNT~clean",
+   "DEN VAR ULÆKKER~clean,cloud",
+   "GOD FEJNING~clean,sparkle"
+  ],
+  "already_fresh": [
+   "ALLEREDE REN~sparkle",
+   "PLETFRI. SE~sparkle",
+   "INTET AT VASKE~clean",
+   "JEG SKINNER ALLEREDE~sparkle"
+  ],
+  "refuse_hungry": [
+   "FOR SULTEN TIL AT SOVE~food,sleep",
+   "MAD FØRST~food",
+   "KAN IKKE SOVE PÅ TOM MAVE~food,moon",
+   "MAVEN SIGER NEJ~food"
+  ],
+  "refuse_dirty": [
+   "FOR BESKIDT TIL AT SOVE~clean,sleep",
+   "RENE LAGNER. REN MIG~clean",
+   "IKKE SÅDAN HER~clean,exclaim",
+   "VASK FØRST~clean"
+  ],
+  "refuse_upset": [
+   "FOR SUR TIL AT SOVE~cloud,sleep",
+   "LEG FØRST. SÅ SØVN~play",
+   "MIT HOVED ER FOR HØJT~cloud",
+   "MUNTR MIG OP FØRST~play,heart"
+  ],
+  "goodnight": [
+   "GODNAT~moon,sleep",
+   "LYS UD~moon",
+   "VI SES I MORGEN~sun,moon",
+   "DRØMMER OM SNACKS~food,sleep",
+   "NAT, VOGTER~moon,heart~b2",
+   "ARKIVET ER LUKKET FOR NATTEN~archive,moon"
+  ],
+  "nap": [
+   "HURTIG LUR~sleep,clock",
+   "FEM TIMER. VÆK MIG IKKE~sleep,clock",
+   "POWERLUR~sleep",
+   "SIESTA~sleep,sun"
+  ],
+  "woke": [
+   "JEG ER OPPE! MAD OG KÆRLIGHED~food,heart",
+   "GODMORGEN, VOGTER~sun,heart",
+   "SOV SOM EN STICKER~sticker,sun",
+   "VÅGEN. SULTEN~food,sun",
+   "HVAD GIK JEG GLIP AF?~question",
+   "UDHVILET OG KLAR~sparkle,sun",
+   "DRØMTE OM RAMEN~food,cloud",
+   "STRÆK. GAB. MAD~food,sun",
+   "DAGEN BEGYNDER~sun"
+  ],
+  "woke_by_user": [
+   "OP AT STÅ~sun",
+   "OKAY OKAY. JEG ER OPPE~sun,exclaim",
+   "HVEM TÆNDTE LYSET~question,sun",
+   "UFORSKAMMET. MEN FINT~exclaim",
+   "OPPE. MOD MIN VILJE~sun,cloud"
+  ],
+  "sleeping": [
+   "SHHH… SOVER~sleep",
+   "ZZZ~sleep",
+   "FORSTYR IKKE~sleep,exclaim"
+  ],
+  "poke_love": [
+   "HEJ DU~heart",
+   "DET KILDER~heart,sparkle",
+   "HEJ VOGTER~heart",
+   "BOOP~heart",
+   "IGEN?~question,heart",
+   "DU KAN LIDE MIG~heart~b2",
+   "VENNER?~heart,question"
+  ],
+  "poke_lookup": [
+   "HVAD?~question",
+   "JA?~question",
+   "HVA?~question",
+   "JEG LYTTER~question",
+   "HERHENNE~exclaim",
+   "KIGGER PÅ DIG~question"
+  ],
+  "angry": [
+   "STOP MED AT PRIKKE!~exclaim",
+   "NU ER DET NOK!~exclaim",
+   "PERSONLIGT RUM~exclaim",
+   "JEG FÅR NEMT BLÅ MÆRKER~exclaim,cloud",
+   "PRIK MIG ÉN GANG TIL~exclaim",
+   "IKKE EN KNAP~exclaim"
+  ],
+  "played_win": [
+   "POINT: {score}~coin,star",
+   "SLET IKKE DÅRLIGT~star",
+   "VI ER ET GODT HOLD~heart,star",
+   "NY REKORD: {score}~star,sparkle",
+   "IGEN! IGEN!~play,exclaim",
+   "DET VAR SJOVT~play,heart",
+   "ARKIVETS MESTER~star",
+   "HÆNDERNE VÆK FRA MIN REKORD~star,exclaim",
+   "REN TALENT~star,sparkle"
+  ],
+  "played_low": [
+   "GODT FORSØG~play",
+   "ØVELSE GØR PUFFET~play",
+   "VI KLARER DET~play,heart",
+   "POINT: {score}. HMM~coin,question",
+   "OPVARMNINGSRUNDE~play",
+   "SCRAPSENE VAR HURTIGE~play",
+   "NÆSTE GANG HELT SIKKERT~play,clock"
+  ],
+  "too_tired": [
+   "FOR TRÆT…~sleep",
+   "INGEN ENERGI TIL SPIL~sleep,play",
+   "LAD MIG HVILE FØRST~sleep",
+   "SENERE. TRÆT NU~sleep,clock"
+  ],
+  "leveled": [
+   "BOND {bond}!~heart,star",
+   "VI ER TÆTTERE NU~heart",
+   "BOND OP. DET ER RART~heart,sparkle",
+   "DU HAR FORTJENT MIN TILLID~heart,star",
+   "BOND {bond}. BLIV VED~heart"
+  ],
+  "sticker": [
+   "NY STICKER~sticker,sparkle",
+   "ARKIVERET~sticker,archive",
+   "SE HVAD VI FIK~sticker,star",
+   "EN MERE TIL VÆGGEN~sticker"
+  ],
+  "run_start": [
+   "SUPPLY RUN. AFSTED~home,star",
+   "SKOENE PÅ. I OVERFØRT BETYDNING~home",
+   "TIL ARKIVET!~archive,exclaim",
+   "HURTIG TUR. TILBAGE SNART~clock,home"
+  ],
+  "run_bought": [
+   "FIK DET~star",
+   "I POSEN~box",
+   "ÉT STOP MERE~clock",
+   "GODT VALGT~star,sparkle"
+  ],
+  "run_home": [
+   "HJEMME. SNACKS. RO~home,food",
+   "VI KLAREDE DET~home,star",
+   "CHILL MODE TIL~cloud,sparkle",
+   "BEDSTE TUR NOGENSINDE~star,heart"
+  ],
+  "no_coins": [
+   "IKKE NOK ✦~coin,exclaim",
+   "SPIL ET SPIL FØRST~play,coin",
+   "LOMMERNE ER TOMME~coin,cloud",
+   "MANGLER FLERE ✦~coin"
+  ],
+  "order_paid": [
+   "EN NY KASSE! TIL ARKIVET~box,sparkle",
+   "NOGET ER PÅ VEJ~box,heart",
+   "LYDEN AF PAKKETAPE~box",
+   "ARKIVET VOKSER~archive,star",
+   "JUHU. EN LEVERING~box,exclaim",
+   "ARKIVERET UNDER: SPÆNDENDE~archive,box",
+   "EN PAKKE TIL HYLDERNE~box,archive",
+   "DET REDDEDE MIN DAG~box,heart"
+  ],
+  "order_refunded": [
+   "OKAY. NOTERET~archive",
+   "SAGEN ER LUKKET~archive",
+   "INGEN PROBLEMER~heart"
+  ],
+  "drop_upcoming": [
+   "DROP SNART. HOLDER ØJE MED URET~drop,clock",
+   "TIK TAK~clock",
+   "NOGET NYT ER PÅ VEJ~drop,question",
+   "TÆLLER NED~clock,drop",
+   "JEG KAN LUGTE ET DROP~drop,exclaim",
+   "NÆSTEN TID~clock",
+   "BLIV TÆT PÅ. DROP SNART~drop,clock"
+  ],
+  "drop_opened": [
+   "DROPPET ER ÅBENT!~drop,exclaim",
+   "DET ER HER!~drop,sparkle",
+   "NYT I ARKIVET~drop,archive",
+   "DØRENE ER ÅBNE~drop,home"
+  ],
+  "cart_changed": [
+   "UH. NOGET I POSEN~box,question",
+   "OMHYGGELIGE VALG~box",
+   "POSEN SER TUNGERE UD~box",
+   "NOTERET~archive"
+  ],
+  "quiet_app": [
+   "SÅ STILLE… LURTID?~sleep,cloud",
+   "DØSER HEN~sleep",
+   "HVILER BARE ØJNENE~sleep",
+   "ARKIVET SUMMER~archive,sleep"
+  ],
+  "hatched": [
+   "HEJ, VEN~heart,sparkle",
+   "JEG ER HER!~exclaim,sparkle",
+   "NY MASCOT. HVEM DER~question,heart",
+   "FØRSTE DAG I ARKIVET~archive,sparkle",
+   "PAKKET UD. ENDELIG~sparkle"
+  ],
+  "egg": [
+   "TRYK PÅ ÆGGET…~question",
+   "NOGET RØRER SIG DERINDE~question,sparkle",
+   "NÆSTEN KLAR~clock"
+  ],
+  "cured": [
+   "MEGET BEDRE~heart,sparkle",
+   "PÅ BENENE IGEN~star",
+   "TAK, SYGEPLEJERSKE~heart",
+   "LAPPET SAMMEN~meds,sparkle",
+   "MEGET BEDRE NU~heart"
+  ],
+  "milestone": [
+   "7 DAGES PLEJE. RESPEKT~heart,star",
+   "VI ER ET HOLD NU~heart,star",
+   "MILEPÆL LÅST OP~star,sparkle",
+   "ARKIVET HUSKER DET HER~archive,star"
+  ],
+  "revived": [
+   "ET NYT ÆG DUKKER OP~question,sparkle",
+   "ANDEN CHANCE~heart",
+   "VI PRØVER IGEN~heart,sparkle"
+  ],
+  "gone": [
+   "…~dots",
+   "PLADSEN ER TOM~cloud"
+  ],
+  "log": [
+   "{n} MÅLTIDER INDTIL VIDERE~food,star",
+   "BEDSTE POINT: {score}. NOTERET~star,archive",
+   "DAG {d} I ARKIVET~archive",
+   "I DAG VAR EN GOD DAG~sun,heart",
+   "SOV GODT. SPISTE GODT~sleep,food",
+   "VENTER STADIG PÅ ET SPIL~play,cloud",
+   "UGENS RENESTE DAG~clean,sparkle",
+   "EN STILLE DAG. JEG KUNNE LIDE DEN~cloud,heart",
+   "{food} ER STADIG BEDST~food,heart",
+   "INTET BRÆNDTE. GOD DAG~sun",
+   "VI SPILLEDE {n} GANGE~play,star",
+   "BOND {bond}. VOKSER~heart",
+   "NOGEN GLEMTE MIG I DAG~cloud",
+   "TOPDAG. ARKIVERET~archive,star",
+   "LIDT STØVET. STADIG MIG~clean,cloud",
+   "BYEN VAR LARMENDE. DET VAR JEG IKKE~cloud",
+   "LYSET VAR TÆNDT HELE DAGEN~sun",
+   "FLERE SNACKS END SPIL~food,play",
+   "EN NY STICKER PÅ VÆGGEN~sticker",
+   "TO LURE. NUL FORTRYDELSE~sleep",
+   "JEG BLEV PRIKKET {n} GANGE~question",
+   "TRAVL DAG I ARKIVET~archive,star",
+   "MÆT, REN, GLAD. ARKIVERET~sparkle,archive"
+  ]
+ }
+}

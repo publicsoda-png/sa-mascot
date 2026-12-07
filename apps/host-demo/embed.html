@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000"><link rel="icon" type="image/png" href="../icon-512.png"><title>MASCOT · EMBED</title>
+<style>html,body{margin:0;background:#000000}sa-mascot{display:block}</style></head>
+<body><sa-mascot asset-base="../"></sa-mascot>
+<script type="module">
+import { attachInnerBridge } from '../../src/index';
+const el = document.querySelector('sa-mascot');
+const q = new URLSearchParams(location.search);
+for (const k of ['mode', 'lang', 'sound', 'skin']) if (q.get(k)) el.setAttribute(k, q.get(k));
+attachInnerBridge(el, { targetOrigin: q.get('origin') || '*' });
+</script></body></html>

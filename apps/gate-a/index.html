@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000"><link rel="icon" type="image/png" href="../icon-512.png"><title>GATE A · LEGACY / RIG</title>
+<style>
+  body{margin:0;background:#000000;color:#FFFFFF;font:12px 'Arial Narrow',Arial,sans-serif;letter-spacing:.14em;padding:16px}
+  h1{font-size:14px;letter-spacing:.3em;margin:0 0 4px}
+  p{opacity:.6;margin:0 0 16px;line-height:1.5}
+  .row{display:grid;grid-template-columns:120px 1fr 1fr;gap:10px;align-items:center;border-top:1px solid rgba(255,255,255,.35);padding:8px 0}
+  .head{font-weight:900;border-top:none}
+  .tile{aspect-ratio:1;max-width:240px;width:100%;position:relative}
+  .name{font-weight:900}
+  #fps{position:fixed;right:12px;top:12px;border:1px solid #FFFFFF;padding:4px 8px}
+</style></head>
+<body>
+<h1>GATE A · FIGURENS UDSEENDE</h1>
+<p>VENSTRE: LEGACY (DE GAMLE SPRITES, LIVE I DAG). HØJRE: RIG (FREDERIKS EGNE DELE FRA MASKOT-KIT, KUN FLYTTET/DREJET/MASKET I KODE). BEVÆG MUSEN OVER RIG-FIGURERNE: PUPILLERNE FØLGER.</p>
+<div id="fps">RIG FPS —</div>
+<div class="row head"><span>TILSTAND</span><span>LEGACY</span><span>RIG</span></div>
+<div id="rows"></div>
+<script type="module" src="./gate.ts"></script>
+</body></html>

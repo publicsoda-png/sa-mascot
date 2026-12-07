@@ -1,0 +1,136 @@
+{
+ "cell": 384,
+ "content": 340,
+ "anims": {
+  "cheer": {
+   "file": "atlas/cheer.webp",
+   "frames": 38,
+   "fps": 10,
+   "cols": 10,
+   "rows": 4,
+   "maxContent": 384
+  },
+  "dance": {
+   "file": "atlas/dance.webp",
+   "frames": 39,
+   "fps": 10,
+   "cols": 10,
+   "rows": 4,
+   "maxContent": 341
+  },
+  "eat": {
+   "file": "atlas/eat.webp",
+   "frames": 37,
+   "fps": 10,
+   "cols": 10,
+   "rows": 4,
+   "maxContent": 342
+  },
+  "hatch": {
+   "file": "atlas/hatch.webp",
+   "frames": 40,
+   "fps": 10,
+   "cols": 10,
+   "rows": 4,
+   "maxContent": 338
+  },
+  "idle": {
+   "file": "atlas/idle.webp",
+   "frames": 39,
+   "fps": 10,
+   "cols": 10,
+   "rows": 4,
+   "maxContent": 342
+  },
+  "love": {
+   "file": "atlas/love.webp",
+   "frames": 38,
+   "fps": 10,
+   "cols": 10,
+   "rows": 4,
+   "maxContent": 342
+  },
+  "sick": {
+   "file": "atlas/sick.webp",
+   "frames": 37,
+   "fps": 10,
+   "cols": 10,
+   "rows": 4,
+   "maxContent": 341
+  },
+  "sit": {
+   "file": "atlas/sit.webp",
+   "frames": 31,
+   "fps": 10,
+   "cols": 10,
+   "rows": 4,
+   "maxContent": 333
+  },
+  "sleep": {
+   "file": "atlas/sleep.webp",
+   "frames": 32,
+   "fps": 10,
+   "cols": 10,
+   "rows": 4,
+   "maxContent": 351
+  },
+  "sleepy": {
+   "file": "atlas/sleepy.webp",
+   "frames": 38,
+   "fps": 10,
+   "cols": 10,
+   "rows": 4,
+   "maxContent": 337
+  },
+  "walk": {
+   "file": "atlas/walk.webp",
+   "frames": 37,
+   "fps": 10,
+   "cols": 10,
+   "rows": 4,
+   "maxContent": 350
+  },
+  "wash": {
+   "file": "atlas/wash.webp",
+   "frames": 37,
+   "fps": 10,
+   "cols": 10,
+   "rows": 4,
+   "maxContent": 340
+  },
+  "wave": {
+   "file": "atlas/wave.webp",
+   "frames": 38,
+   "fps": 10,
+   "cols": 10,
+   "rows": 4,
+   "maxContent": 331
+  }
+ },
+ "stills": {
+  "pose_cheer": "stills/pose_cheer.webp",
+  "pose_dance": "stills/pose_dance.webp",
+  "pose_eat": "stills/pose_eat.webp",
+  "pose_hatch": "stills/pose_hatch.webp",
+  "pose_idle": "stills/pose_idle.webp",
+  "pose_lookup": "stills/pose_lookup.webp",
+  "pose_sick": "stills/pose_sick.webp",
+  "pose_sit": "stills/pose_sit.webp",
+  "pose_sleep": "stills/pose_sleep.webp",
+  "pose_walk": "stills/pose_walk.webp",
+  "pose_wash": "stills/pose_wash.webp",
+  "pose_wave": "stills/pose_wave.webp",
+  "expr_angry": "stills/expr_angry.webp",
+  "expr_bored": "stills/expr_bored.webp",
+  "expr_critical": "stills/expr_critical.webp",
+  "expr_dirty": "stills/expr_dirty.webp",
+  "expr_happy": "stills/expr_happy.webp",
+  "expr_hungry": "stills/expr_hungry.webp",
+  "expr_love": "stills/expr_love.webp",
+  "expr_neutral": "stills/expr_neutral.webp",
+  "expr_sad": "stills/expr_sad.webp",
+  "expr_sick": "stills/expr_sick.webp",
+  "expr_sleepy": "stills/expr_sleepy.webp",
+  "expr_surprised": "stills/expr_surprised.webp"
+ }
+}

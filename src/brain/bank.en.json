@@ -1,0 +1,521 @@
+{
+ "lang": "en",
+ "format": "TEXT~icons~tags  (icons: kommasepareret fra ICONS; tags: morning|day|evening|night|b2..b10|great|ok|low)",
+ "lines": {
+  "greet_morning": [
+   "MORNING. THE ARCHIVE IS AWAKE~sun",
+   "UP BEFORE YOU. AS ALWAYS~sun,clock",
+   "DAY {d}. STILL HERE~sun~b2",
+   "COFFEE? NO. FOOD~food,sun",
+   "SUN IS UP. SO AM I~sun",
+   "FIRST LIGHT. FIRST SNACK?~food,sun",
+   "MORNING SHIFT STARTS NOW~clock",
+   "YOU CAME EARLY. RESPECT~sun,star~b3",
+   "BRIGHT OUT. BRIGHT IN HERE~sun,sparkle",
+   "GOOD. YOU REMEMBERED ME~heart,sun~b4"
+  ],
+  "greet_day": [
+   "OH. IT IS YOU~question",
+   "MIDDAY CHECK-IN. NOTED~clock",
+   "THE ARCHIVE SAYS HI~archive",
+   "BACK FOR A VISIT?~home",
+   "I KEPT YOUR SPOT WARM~home,heart~b3",
+   "AFTERNOON. NOTHING BURNED~clock",
+   "HELLO AGAIN, KEEPER~heart~b2",
+   "YOU. ME. THE ARCHIVE~archive,heart",
+   "LUNCH HOUR. FOR ME~food,clock",
+   "ALL QUIET. UNTIL NOW~exclaim"
+  ],
+  "greet_evening": [
+   "EVENING. LIGHTS SOON~moon",
+   "LONG DAY? MINE TOO~moon,cloud",
+   "THE ARCHIVE GETS COZY NOW~moon,home",
+   "DINNER SERVICE OPEN~food,moon",
+   "SUNSET SHIFT. CHECKING IN~moon",
+   "YOU MADE IT BACK~home,heart~b2",
+   "QUIET HOURS ARE NEAR~moon,clock",
+   "EVENING ROUNDS. NO NOTES~moon",
+   "STAY A BIT. IT IS NICE~heart,moon~b3"
+  ],
+  "greet_night": [
+   "WHY ARE WE AWAKE~moon,question",
+   "NIGHT VISIT. BOLD~moon",
+   "THE ARCHIVE SLEEPS. I DON'T~moon,archive",
+   "SHHH. NIGHT MODE~moon",
+   "LATE. VERY LATE~moon,clock",
+   "NIGHT OWL SPOTTED~moon,question",
+   "THE STARS WATCH THE SHELVES~moon,star",
+   "GO TO BED. ME TOO~moon,sleep"
+  ],
+  "return_short": [
+   "THAT WAS QUICK~clock",
+   "MISSED ME ALREADY?~heart,question",
+   "BACK SO SOON~home",
+   "I DID NOTHING. AS PLANNED~cloud",
+   "YOU WERE GONE {h} HOURS~clock",
+   "NO CHANGES. ALL STABLE~archive",
+   "RIGHT WHERE YOU LEFT ME~home"
+  ],
+  "return_long": [
+   "{d} DAYS. NO VISIT~clock,cloud",
+   "YOU WERE AWAY {d} DAYS~clock",
+   "{d} DAYS. I COUNTED~clock~b2",
+   "THE ARCHIVE GOT DUSTY~archive,cloud",
+   "OH. YOU STILL EXIST~question",
+   "I WROTE IT ALL DOWN. ALL OF IT~archive",
+   "LONG TIME. SIT DOWN~home,clock",
+   "WELCOME BACK, STRANGER~home",
+   "{d} DAYS. NO FOOD. JUST SAYING~food,clock",
+   "I KEPT THE LIGHTS ON~sun,home~b3"
+  ],
+  "return_neglect": [
+   "{h} HOURS. NOBODY CAME~cloud,clock",
+   "I WAITED. AND WAITED~clock,cloud",
+   "STOMACH: EMPTY. ARCHIVE: EMPTY~food,cloud",
+   "NOTE TO FILE: ABANDONED~archive,cloud",
+   "WE NEED TO TALK. LATER~exclaim",
+   "EVERYTHING HURTS A LITTLE~cloud",
+   "YOU OWE ME A SNACK~food,exclaim",
+   "NOT MAD. JUST HUNGRY~food"
+  ],
+  "hungry": [
+   "FEED ME~food",
+   "EMPTY. TOTALLY EMPTY~food",
+   "IS THAT A SNACK?~food,question",
+   "STOMACH IS FILING A REPORT~food,archive",
+   "FOOD. NOW. PLEASE~food,exclaim",
+   "THE RAMEN WON'T COOK ITSELF~food",
+   "RUNNING ON NOTHING~food,cloud",
+   "I CAN HEAR MY STOMACH~food",
+   "SNACK TIME WAS AN HOUR AGO~food,clock",
+   "TINY BODY. BIG HUNGER~food",
+   "FEEDING HOURS: NOW~food,clock",
+   "IF YOU LOVE ME, COOKIE~food,heart~b3",
+   "THINKING ONLY OF COOKIES~food",
+   "RAMEN. RAMEN. RAMEN~food",
+   "THE FRIDGE IS CALLING~food",
+   "I WOULD EAT A STICKER~food,sticker"
+  ],
+  "dirty": [
+   "SO DIRTY…~clean",
+   "SCRAPS EVERYWHERE~clean,exclaim",
+   "I AM NOT A STORAGE ROOM~clean",
+   "CLEAN UP, KEEPER~clean",
+   "THIS SMELLS LIKE A BASEMENT~clean,cloud",
+   "THE ARCHIVE NEEDS A SWEEP~clean,archive",
+   "DUST IN MY SEAMS~clean",
+   "SCRUB ME. GENTLY~clean,heart",
+   "WHO LEFT THIS HERE~clean,question",
+   "CLEANING DAY IS OVERDUE~clean,clock",
+   "I LEAVE A TRAIL NOW~clean,cloud",
+   "THE SEAMS ARE GREY~clean"
+  ],
+  "sleepy": [
+   "SLEEPY…~sleep",
+   "EYES CLOSING. SLOWLY~sleep",
+   "LIGHTS OFF SOON?~sleep,moon",
+   "NAP O'CLOCK~sleep,clock",
+   "RUNNING ON FUMES~sleep,cloud",
+   "TOO TIRED TO BE TIRED~sleep",
+   "FIVE MORE MINUTES~sleep,clock",
+   "THE PUFFER NEEDS A REST~sleep"
+  ],
+  "sad": [
+   "PLAY WITH ME?~play",
+   "FEELING FLAT TODAY~cloud",
+   "A LITTLE GAME WOULD HELP~play,heart",
+   "NOBODY PLAYS WITH ME~play,cloud",
+   "GREY CLOUD OVER HERE~cloud",
+   "CHEER ME UP. I DARE YOU~play",
+   "I MISS THE GOOD DAYS~cloud,heart",
+   "SOME FUN WOULD BE NICE~play",
+   "THE ARCHIVE FEELS BIG TODAY~archive,cloud",
+   "A HUG? NO ARMS FOR THAT~heart,cloud"
+  ],
+  "bored": [
+   "BORED. VERY BORED~cloud",
+   "COUNTED ALL THE SHELVES. TWICE~archive",
+   "ANYTHING HAPPENING?~question",
+   "SAME WALL. SAME VIEW~cloud",
+   "ENTERTAIN ME, KEEPER~play",
+   "I COULD USE A GAME~play",
+   "STARING AT THE GRAFFITI~cloud",
+   "ZONING OUT~cloud",
+   "IS IT TUESDAY? FEELS TUESDAY~question,clock",
+   "WHAT IF WE PLAYED A GAME~play,question",
+   "DOING ABSOLUTELY NOTHING~cloud",
+   "THE CLOCK MOVES SLOWLY~clock"
+  ],
+  "sick": [
+   "NEED MEDS…~meds",
+   "NOT FEELING GREAT~meds,cloud",
+   "SOMETHING IS OFF~meds,question",
+   "HELP. A LITTLE~meds",
+   "PATCH ME UP~meds",
+   "SHIVERING IN HERE~meds,cloud",
+   "UNDER THE WEATHER~meds,cloud",
+   "A PLASTER WOULD BE NICE~meds"
+  ],
+  "critical": [
+   "!!! CRITICAL !!!~exclaim,meds",
+   "NOT DOING WELL. AT ALL~exclaim",
+   "HELP. NOW~exclaim,meds",
+   "FADING A BIT~cloud,exclaim",
+   "PLEASE LOOK AFTER ME~heart,exclaim",
+   "THIS IS SERIOUS~exclaim"
+  ],
+  "happy": [
+   "LIFE IS GOOD~heart,sparkle",
+   "TOP CONDITION~star",
+   "FULL. CLEAN. RESTED~sparkle",
+   "THIS IS THE GOOD STUFF~heart",
+   "100 PERCENT MASCOT~star,sparkle",
+   "BEST KEEPER IN THE CITY~heart,star~b4",
+   "GLOWING. BASICALLY~sparkle",
+   "NOTHING TO REPORT. ALL GOOD~archive,heart",
+   "FEELING KING SIZE~star",
+   "SHINY AND PROUD~sparkle",
+   "I APPROVE OF TODAY~star,sun",
+   "PEAK MASCOT ENERGY~star,sparkle",
+   "NO NOTES TODAY~star",
+   "EVERYTHING IS IN ITS PLACE~archive,heart"
+  ],
+  "idle": [
+   "…~dots",
+   "JUST ARCHIVING~archive",
+   "HMM~question",
+   "ON PATROL~archive",
+   "THINKING ABOUT SNACKS~food,cloud",
+   "WATCHING THE SHELVES~archive",
+   "ALL QUIET IN THE ARCHIVE~archive",
+   "TAP ME IF YOU NEED ME~heart",
+   "I HEAR THE CITY~cloud",
+   "KEEPING THINGS IN ORDER~archive",
+   "SPOTTED A NEW STICKER~sticker",
+   "SORTING. ALWAYS SORTING~archive",
+   "SUNLIGHT ON THE SHELVES~sun~day",
+   "MOON ON THE SHELVES~moon~night",
+   "QUIET MORNING~sun~morning",
+   "EVENING HUM~moon~evening",
+   "THE GRAFFITI CHANGED AGAIN~sparkle",
+   "STILL HERE. STILL PUFFY~heart",
+   "COUNTING STICKERS~sticker",
+   "ONE SEAM LOOSE. FINE~cloud",
+   "LISTENING TO THE SHELVES~archive",
+   "PUFFED UP AND PROUD~star",
+   "GUARDING THE GOOD STUFF~archive,star",
+   "WAITING FOR THE NEXT DROP~drop,clock",
+   "THE WALLS ARE TALKING~cloud",
+   "SMALL BUT IMPORTANT~star",
+   "HOOD UP. EYES OPEN~question",
+   "ARCHIVE STATUS: FINE~archive",
+   "PRETENDING TO WORK~archive,cloud",
+   "TAP TAP. ANYONE?~question"
+  ],
+  "chill": [
+   "CHILL MODE~cloud,heart",
+   "SNACK MODE: ACTIVE~food,sparkle",
+   "SO RELAXED RIGHT NOW~cloud",
+   "NO STRESS IN THE ARCHIVE~archive,cloud",
+   "JUST VIBING~sparkle",
+   "POKE ALL YOU WANT. I'M CALM~heart",
+   "THIS IS THE LIFE~sparkle,cloud",
+   "SNACKS FIRST. WORRIES NEVER~food",
+   "LAZY AND PROUD~cloud,star"
+  ],
+  "fed": [
+   "NOM NOM~food,heart",
+   "DELICIOUS~food,sparkle",
+   "THANK YOU, KEEPER~heart",
+   "THAT HIT THE SPOT~food,star",
+   "MORE TOMORROW~food,clock",
+   "CRUMBS ON THE ARCHIVE~food,archive",
+   "FUELLED UP~food,sparkle",
+   "FILED UNDER: TASTY~food,archive",
+   "{food} AGAIN. GOOD CHOICE~food",
+   "PROPER MEAL~food,star",
+   "SMALL BITES. BIG JOY~food,heart",
+   "PLATE CLEAN~food,sparkle"
+  ],
+  "fed_fav": [
+   "{food}! MY FAVOURITE~food,heart",
+   "YOU KNOW ME TOO WELL~heart~b3",
+   "{food} NUMBER {n}. LEGEND~food,star",
+   "ALWAYS {food}. ALWAYS~food,heart",
+   "THE USUAL. PERFECT~food,heart"
+  ],
+  "not_hungry": [
+   "NOT HUNGRY~food",
+   "FULL. TOTALLY FULL~food",
+   "NO ROOM LEFT~food,exclaim",
+   "MAYBE LATER~clock",
+   "STILL DIGESTING~food,clock"
+  ],
+  "cleaned": [
+   "SCRUB SCRUB~clean,sparkle",
+   "SPARKLING~sparkle",
+   "FRESH AS NEW~clean,sparkle",
+   "THE ARCHIVE THANKS YOU~archive,heart",
+   "CLEAN. FINALLY~clean",
+   "LIKE A NEW STICKER~sticker,sparkle",
+   "SHINY SEAMS~sparkle"
+  ],
+  "swept": [
+   "ONE LESS SCRAP~clean",
+   "GOT IT~clean,star",
+   "TIDY~clean",
+   "THAT ONE WAS GROSS~clean,cloud",
+   "NICE SWEEP~clean,sparkle"
+  ],
+  "already_fresh": [
+   "ALREADY FRESH~sparkle",
+   "SPOTLESS. LOOK~sparkle",
+   "NOTHING TO CLEAN~clean",
+   "I SHINE ALREADY~sparkle"
+  ],
+  "refuse_hungry": [
+   "TOO HUNGRY TO SLEEP~food,sleep",
+   "FEED ME FIRST~food",
+   "CAN'T SLEEP ON EMPTY~food,moon",
+   "STOMACH SAYS NO~food"
+  ],
+  "refuse_dirty": [
+   "TOO DIRTY TO SLEEP~clean,sleep",
+   "CLEAN SHEETS. CLEAN ME~clean",
+   "NOT LIKE THIS~clean,exclaim",
+   "WASH FIRST~clean"
+  ],
+  "refuse_upset": [
+   "TOO UPSET TO SLEEP~cloud,sleep",
+   "PLAY FIRST. THEN SLEEP~play",
+   "MY HEAD IS TOO LOUD~cloud",
+   "CHEER ME UP FIRST~play,heart"
+  ],
+  "goodnight": [
+   "GOODNIGHT~moon,sleep",
+   "LIGHTS OUT~moon",
+   "SEE YOU IN THE MORNING~sun,moon",
+   "DREAMING OF SNACKS~food,sleep",
+   "NIGHT, KEEPER~moon,heart~b2",
+   "ARCHIVE CLOSED FOR THE NIGHT~archive,moon"
+  ],
+  "nap": [
+   "QUICK NAP~sleep,clock",
+   "FIVE HOURS. DON'T WAKE ME~sleep,clock",
+   "POWER NAP~sleep",
+   "SIESTA TIME~sleep,sun"
+  ],
+  "woke": [
+   "I'M UP! NEED FOOD & LOVE~food,heart",
+   "GOOD MORNING, KEEPER~sun,heart",
+   "SLEPT LIKE A STICKER~sticker,sun",
+   "AWAKE. HUNGRY~food,sun",
+   "WHAT DID I MISS?~question",
+   "RESTED AND READY~sparkle,sun",
+   "DREAMT ABOUT RAMEN~food,cloud",
+   "STRETCH. YAWN. FOOD~food,sun",
+   "THE DAY BEGINS~sun"
+  ],
+  "woke_by_user": [
+   "RISE & SHINE~sun",
+   "OKAY OKAY. I'M UP~sun,exclaim",
+   "WHO TURNED ON THE LIGHTS~question,sun",
+   "RUDE. BUT FINE~exclaim",
+   "UP. AGAINST MY WILL~sun,cloud"
+  ],
+  "sleeping": [
+   "SHHH… SLEEPING~sleep",
+   "ZZZ~sleep",
+   "DO NOT DISTURB~sleep,exclaim"
+  ],
+  "poke_love": [
+   "HEY YOU~heart",
+   "THAT TICKLES~heart,sparkle",
+   "HI KEEPER~heart",
+   "BOOP~heart",
+   "AGAIN?~question,heart",
+   "YOU LIKE ME~heart~b2",
+   "FRIENDS?~heart,question"
+  ],
+  "poke_lookup": [
+   "WHAT?~question",
+   "YES?~question",
+   "HUH?~question",
+   "I'M LISTENING~question",
+   "OVER HERE~exclaim",
+   "LOOKING AT YOU~question"
+  ],
+  "angry": [
+   "STOP POKING!~exclaim",
+   "ENOUGH!~exclaim",
+   "PERSONAL SPACE~exclaim",
+   "I BRUISE EASILY~exclaim,cloud",
+   "POKE ME ONE MORE TIME~exclaim",
+   "NOT A BUTTON~exclaim"
+  ],
+  "played_win": [
+   "SCORE: {score}~coin,star",
+   "NOT BAD AT ALL~star",
+   "WE MAKE A GOOD TEAM~heart,star",
+   "NEW BEST: {score}~star,sparkle",
+   "AGAIN! AGAIN!~play,exclaim",
+   "THAT WAS FUN~play,heart",
+   "CHAMPION OF THE ARCHIVE~star",
+   "HANDS OFF MY RECORD~star,exclaim",
+   "PURE TALENT~star,sparkle"
+  ],
+  "played_low": [
+   "GOOD TRY~play",
+   "PRACTICE MAKES PUFFY~play",
+   "WE WILL GET IT~play,heart",
+   "SCORE: {score}. HMM~coin,question",
+   "WARM-UP ROUND~play",
+   "THE SCRAPS WERE FAST~play",
+   "NEXT TIME FOR SURE~play,clock"
+  ],
+  "too_tired": [
+   "TOO TIRED…~sleep",
+   "NO ENERGY FOR GAMES~sleep,play",
+   "LET ME REST FIRST~sleep",
+   "LATER. TIRED NOW~sleep,clock"
+  ],
+  "leveled": [
+   "BOND {bond}!~heart,star",
+   "WE ARE CLOSER NOW~heart",
+   "BOND UP. FEELS NICE~heart,sparkle",
+   "YOU EARNED MY TRUST~heart,star",
+   "BOND {bond}. KEEP GOING~heart"
+  ],
+  "sticker": [
+   "NEW STICKER~sticker,sparkle",
+   "FILED IN THE ARCHIVE~sticker,archive",
+   "LOOK WHAT WE GOT~sticker,star",
+   "ANOTHER ONE FOR THE WALL~sticker"
+  ],
+  "run_start": [
+   "SUPPLY RUN. LET'S GO~home,star",
+   "SHOES ON. METAPHORICALLY~home",
+   "TO THE ARCHIVE!~archive,exclaim",
+   "QUICK TRIP. BACK SOON~clock,home"
+  ],
+  "run_bought": [
+   "GOT IT~star",
+   "IN THE BAG~box",
+   "ONE MORE STOP~clock",
+   "NICE PICK~star,sparkle"
+  ],
+  "run_home": [
+   "HOME. SNACKS. PEACE~home,food",
+   "WE MADE IT~home,star",
+   "CHILL MODE ON~cloud,sparkle",
+   "BEST TRIP EVER~star,heart"
+  ],
+  "no_coins": [
+   "NOT ENOUGH ✦~coin,exclaim",
+   "PLAY A GAME FIRST~play,coin",
+   "POCKETS EMPTY~coin,cloud",
+   "NEED MORE ✦~coin"
+  ],
+  "order_paid": [
+   "A NEW BOX! FOR THE ARCHIVE~box,sparkle",
+   "SOMETHING IS ON ITS WAY~box,heart",
+   "PACKING TAPE SOUNDS~box",
+   "THE ARCHIVE GROWS~archive,star",
+   "YAY. A DELIVERY~box,exclaim",
+   "FILED UNDER: EXCITING~archive,box",
+   "A PARCEL FOR THE SHELVES~box,archive",
+   "THAT MADE MY DAY~box,heart"
+  ],
+  "order_refunded": [
+   "OKAY. NOTED~archive",
+   "FILE CLOSED~archive",
+   "NO WORRIES~heart"
+  ],
+  "drop_upcoming": [
+   "DROP SOON. WATCHING THE CLOCK~drop,clock",
+   "TICK TOCK~clock",
+   "SOMETHING NEW IS COMING~drop,question",
+   "COUNTING DOWN~clock,drop",
+   "I SMELL A DROP~drop,exclaim",
+   "ALMOST TIME~clock",
+   "STAY CLOSE. DROP SOON~drop,clock"
+  ],
+  "drop_opened": [
+   "DROP IS OPEN!~drop,exclaim",
+   "IT'S HERE!~drop,sparkle",
+   "NEW STUFF IN THE ARCHIVE~drop,archive",
+   "DOORS ARE OPEN~drop,home"
+  ],
+  "cart_changed": [
+   "OOH. SOMETHING IN THE BAG~box,question",
+   "CAREFUL CHOICES~box",
+   "THE BAG LOOKS HEAVIER~box",
+   "NOTED~archive"
+  ],
+  "quiet_app": [
+   "SO QUIET… NAP TIME?~sleep,cloud",
+   "DOZING OFF~sleep",
+   "JUST RESTING MY EYES~sleep",
+   "THE ARCHIVE HUMS~archive,sleep"
+  ],
+  "hatched": [
+   "HELLO, FRIEND~heart,sparkle",
+   "I'M HERE!~exclaim,sparkle",
+   "NEW MASCOT. WHO DIS~question,heart",
+   "FIRST DAY IN THE ARCHIVE~archive,sparkle",
+   "UNWRAPPED. FINALLY~sparkle"
+  ],
+  "egg": [
+   "TAP THE WRAP…~question",
+   "SOMETHING MOVES INSIDE~question,sparkle",
+   "ALMOST READY~clock"
+  ],
+  "cured": [
+   "ALL BETTER~heart,sparkle",
+   "BACK ON MY FEET~star",
+   "THANK YOU, NURSE~heart",
+   "PATCHED UP~meds,sparkle",
+   "MUCH BETTER NOW~heart"
+  ],
+  "milestone": [
+   "7 DAYS OF CARE. RESPECT~heart,star",
+   "WE ARE A TEAM NOW~heart,star",
+   "MILESTONE UNLOCKED~star,sparkle",
+   "THE ARCHIVE REMEMBERS THIS~archive,star"
+  ],
+  "revived": [
+   "A NEW EGG APPEARS~question,sparkle",
+   "SECOND CHANCE~heart",
+   "LET'S TRY AGAIN~heart,sparkle"
+  ],
+  "gone": [
+   "…~dots",
+   "THE SPOT IS EMPTY~cloud"
+  ],
+  "log": [
+   "{n} MEALS SO FAR. RESPECT~food,star",
+   "BEST SCORE: {score}. NOTED~star,archive",
+   "DAY {d} IN THE ARCHIVE~archive",
+   "TODAY WAS A GOOD DAY~sun,heart",
+   "SLEPT WELL. ATE WELL~sleep,food",
+   "STILL WAITING FOR A GAME~play,cloud",
+   "CLEANEST DAY THIS WEEK~clean,sparkle",
+   "A QUIET DAY. I LIKED IT~cloud,heart",
+   "{food} IS STILL THE BEST~food,heart",
+   "NOTHING BURNED. GOOD DAY~sun",
+   "WE PLAYED {n} TIMES~play,star",
+   "BOND {bond}. GROWING~heart",
+   "SOMEBODY FORGOT ME TODAY~cloud",
+   "TOP DAY. FILED~archive,star",
+   "A LITTLE DUSTY. STILL ME~clean,cloud",
+   "THE CITY WAS LOUD. I WAS NOT~cloud",
+   "THE LIGHTS STAYED ON ALL DAY~sun",
+   "MORE SNACKS THAN GAMES~food,play",
+   "A NEW STICKER ON THE WALL~sticker",
+   "TWO NAPS. ZERO REGRETS~sleep",
+   "I WAS POKED {n} TIMES~question",
+   "A BUSY DAY IN THE ARCHIVE~archive,star",
+   "FED, CLEAN, HAPPY. FILED~sparkle,archive"
+  ]
+ }
+}

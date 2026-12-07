@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.atlas-tmp/
+.worktrees/
+assets-src/
+test-results/
+playwright-report/
+review/out/
+*.log
+.DS_Store
+.env*
