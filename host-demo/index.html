@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000"><link rel="icon" type="image/png" href="../icon-512.png">
+<title>MASCOT · HOST DEMO (FALSK SA-SHOP)</title>
+<style>*{box-sizing:border-box}body{color:#fff;letter-spacing:.12em;background:#000;margin:0;font:12px Arial Narrow,Arial,sans-serif}header{border-bottom:1px solid #fff;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 14px;display:flex}header b{letter-spacing:.24em;margin-right:auto;font-size:13px}button,select{color:#fff;font:inherit;letter-spacing:.12em;cursor:pointer;background:#000;border:1px solid #fff;min-height:36px;padding:8px 10px;font-weight:900}button[aria-pressed=true]{color:#000;background:#fff}main{grid-template-columns:minmax(0,1fr) 300px;gap:0;min-height:calc(100vh - 58px);display:grid}@media (width<=760px){main{grid-template-columns:1fr}}.stage{border-right:1px solid #fff;flex-direction:column;align-items:center;gap:16px;padding:16px;display:flex}.slot{width:100%;max-width:440px}.slot h3{letter-spacing:.24em;opacity:.6;margin:0 0 6px;font-size:10px;font-weight:400}.cart{text-align:center;border:1px dashed #ffffff80;padding:12px}.cart p{margin:0 0 8px}iframe{background:#000;border:1px solid #fff;width:100%;max-width:440px;height:760px}aside{flex-direction:column;gap:8px;padding:14px;display:flex}aside h2{letter-spacing:.24em;margin:10px 0 2px;font-size:11px}.ev{grid-template-columns:1fr 1fr;gap:6px;display:grid}pre{white-space:pre-wrap;border:1px solid #ffffff59;height:220px;margin:0;padding:8px;font-size:10px;line-height:1.4;overflow:auto}</style>
+  <script type="module" crossorigin src="../assets/demo-DqVJb0YR.js"></script>
+  <link rel="modulepreload" crossorigin href="../assets/render-BIV3UoR0.js">
+  <link rel="modulepreload" crossorigin href="../assets/src-DJ7lrDB7.js">
+  <link rel="modulepreload" crossorigin href="../assets/bridge-Df25xCmV.js">
+</head>
+<body>
+<header>
+  <b>HOST DEMO · FALSK SA-SHOP</b>
+  <button id="t-direct" aria-pressed="true">DIRECT</button>
+  <button id="t-iframe" aria-pressed="false">IFRAME (WEBVIEW)</button>
+  <select id="mode" aria-label="MODE"><option value="full">FULL</option><option value="mini">MINI</option><option value="peek">PEEK</option><option value="all">ALL THREE</option></select>
+  <select id="lang" aria-label="LANG"><option value="en">EN</option><option value="da">DA</option></select>
+  <select id="skin" aria-label="SKIN"><option value="legacy">LEGACY</option><option value="rig">RIG</option></select>
+</header>
+<main>
+  <section class="stage" id="stage"></section>
+  <aside>
+    <h2>KONTO</h2>
+    <div class="ev"><button data-ev="login">LOG IND</button><button data-ev="logout">LOG UD</button></div>
+    <h2>VÆRTSHÆNDELSER</h2>
+    <div class="ev">
+      <button data-ev="level">LEVEL +1</button><button data-ev="unlocks">UNLOCKS</button>
+      <button data-ev="paid">ORDER PAID</button><button data-ev="refund">REFUNDED</button>
+      <button data-ev="dropsoon">DROP SOON</button><button data-ev="dropopen">DROP OPEN</button>
+      <button data-ev="cart">CART +1</button><button data-ev="hide">APP HIDDEN</button>
+      <button data-ev="show">APP VISIBLE</button><button data-ev="brain">BRAIN: MOCK</button>
+    </div>
+    <h2>KORTET (KONTRAKT 1.1)</h2>
+    <div class="ev">
+      <select id="c-level" aria-label="LEVEL"><option value="0">GÆST/0</option><option value="1">I</option><option value="2">II</option><option value="3">III</option><option value="4">IV</option></select>
+      <select id="c-peak" aria-label="PEAK"><option value="">PEAK = LEVEL</option><option value="1">PEAK I</option><option value="2">PEAK II</option><option value="3">PEAK III</option><option value="4">PEAK IV</option></select>
+      <select id="c-names" aria-label="NAVNESÆT"><option value="a">VISITOR…</option><option value="b">LISTED…</option></select>
+      <button data-cv="acctA">KONTO A</button><button data-cv="acctB">KONTO B</button>
+      <button data-cv="buy">STYKKE BETALT</button><button data-cv="refund">REFUNDÉR SIDSTE</button>
+      <button data-cv="opening">ÅBNING</button><button data-cv="offline" id="c-off">NET: TIL</button>
+      <button data-cv="badsig">ØDELAGT SIGNATUR</button><button data-cv="signed">SIGNERET PAKKE</button>
+      <button data-cv="foreign">FREMMED OPRINDELSE</button>
+    </div>
+    <h2>MASCOT → VÆRT</h2>
+    <pre id="log" aria-live="polite"></pre>
+  </aside>
+</main>
+</body>
+</html>

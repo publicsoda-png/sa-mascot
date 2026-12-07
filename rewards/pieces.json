@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "note": "Stykke → plade. Kun 1312 og REAL RECOGNIZE REAL er koblet til et officielt motiv (default fra planens §7 #5). Alt andet er en ren typografisk plade. Endelige SKU'er: Ludvig/Yousif.",
+  "rules": [
+    { "match": { "keyPrefix": "tee-1312" }, "motif": "g_1312", "stickers": [] },
+    { "match": { "keyPrefix": "hoodie-1312" }, "motif": "g_1312", "stickers": [] },
+    { "match": { "keyPrefix": "tee-rrr" }, "motif": "g_rrr", "stickers": [] },
+    { "match": { "category": "stickers" }, "motif": null, "stickers": [], "pressed": true },
+    { "match": { "any": true }, "motif": null, "stickers": [] }
+  ]
+}

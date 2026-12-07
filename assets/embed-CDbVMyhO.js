@@ -1,0 +1,1 @@
+import"./render-BIV3UoR0.js";import"./src-DJ7lrDB7.js";import{n as e}from"./bridge-Df25xCmV.js";var t=document.querySelector(`sa-mascot`),n=new URLSearchParams(location.search);for(let e of[`mode`,`lang`,`sound`,`skin`])n.get(e)&&t.setAttribute(e,n.get(e));e(t,{targetOrigin:n.get(`origin`)||`*`});

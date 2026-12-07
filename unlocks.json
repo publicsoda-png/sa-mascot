@@ -1,0 +1,16 @@
+{
+  "note": "PLADSHOLDERE. Hvilke køb/levels der låser hvad afgøres af Ludvig/Yousif (TODO-FREDERIK #5). Ingen varer, priser eller grænser er opfundet. Motiver = eksisterende officielle SA-graffiti.",
+  "items": [
+    { "id": "ph_order_first", "kind": "sticker", "art": "g_sa", "label": { "en": "FIRST BOX", "da": "FØRSTE KASSE" }, "placeholder": true },
+    { "id": "ph_order_category_a", "kind": "sticker", "art": "g_spray", "label": { "en": "CATEGORY A", "da": "KATEGORI A" }, "placeholder": true },
+    { "id": "ph_level_1", "kind": "backdrop", "art": "g_flag", "label": { "en": "LEVEL 1", "da": "LEVEL 1" }, "placeholder": true },
+    { "id": "ph_level_2", "kind": "backdrop", "art": "g_vitruv", "label": { "en": "LEVEL 2", "da": "LEVEL 2" }, "placeholder": true },
+    { "id": "ph_drop", "kind": "prop", "art": "g_1312", "label": { "en": "DROP DAY", "da": "DROP-DAG" }, "placeholder": true }
+  ],
+  "rules": [
+    { "on": "order.paid", "category": "*", "unlock": "ph_order_first" },
+    { "on": "order.paid", "category": "PLACEHOLDER_CATEGORY_A", "unlock": "ph_order_category_a" },
+    { "on": "level", "minLevel": 1, "unlock": "ph_level_1" },
+    { "on": "level", "minLevel": 2, "unlock": "ph_level_2" }
+  ]
+}
