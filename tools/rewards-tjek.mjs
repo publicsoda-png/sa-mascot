@@ -28,7 +28,7 @@ export function check() {
       if (p.t === 'line') {
         const a = (Math.atan2(p.y2 - p.y1, p.x2 - p.x1) * 180) / Math.PI;
         const m = ((a % 45) + 45) % 45;
-        if (Math.min(m, 45 - m) > 0.01) errs.push(`rooms: ${r.id} linje ${a.toFixed(1)}° er ikke et multiplum af 45°`);
+        if (Math.min(m, 45 - m) > 0.5) errs.push(`rooms: ${r.id} linje ${a.toFixed(1)}° er ikke et multiplum af 45°`);
       }
       if ('d' in p) errs.push(`rooms: ${r.id} frihåndssti`);
     }

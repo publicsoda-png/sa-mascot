@@ -37,8 +37,21 @@ CustomEvent på elementet og samme navn over broen:
 4. MASCOT kalder aldrig værtens API, læser aldrig cookies/tokens og sender intet konto-id til hjernen.
 5. `v` i alle beskeder.
 
-## Udvidelser (additivt, v1-kompatibelt)
-- `entitlements` i `configure`: rettigheder fra appens level/konto (fx rum i MASCOT-arkivet). Ukendte id'er ignoreres. Se `LEVEL-BELONNINGER-PLAN.md` og kontrakt 1.1 nedenfor, når L-faserne er bygget.
+## Kontrakt 1.1 (07-12-2026) — kortet åbner rum (kun valgfri tilføjelser; tråden bærer stadig `v:1`)
+`mascot:ready` får `minor: 1`. En v1.0-vært virker uændret (testet: hele v1.0-pakken er grøn).
+
+```ts
+interface LevelInfo { index: number; name: string; invitationOnly?: boolean }
+interface PieceRef { key: string; orderRef: string; at: string; number?: string; title?: string; colorway?: string; category?: string; image?: string }
+interface Entitlements { v: 1; issuedAt: string; level: { index; name; peakIndex }; pieces: PieceRef[]; openings: {id, at}[]; yourOpensAt?: string|null; teaser?: null; sig?: string }
+// HostConfig: level.peakIndex?, levels?: LevelInfo[], entitlements?: Entitlements, trustedOrigins?: string[]
+// HostEvent:  { type: 'entitlements.changed'; payload: { entitlements } }
+```
+- `entitlements` er sandheden (hele listen, ikke en ændring). `level.changed`/`order.paid` bruges til det øjeblikkelige; uden `entitlements` laver `order.paid` plader lokalt.
+- **Ingen nye MASCOT → vært-hændelser** (snapshot-test). Belønningerne kan aldrig melde noget tilbage.
+- `sig`: ES256 (P-256/SHA-256) over kanonisk JSON uden `sig`, base64url. Ugyldig → kasseres, `mascot:error {code:'entitlements_sig'}`. Uden `sig` accepteres kun fra betroet vært (indlejring). Offentlig nøgle: `assets/rewards/pubkey.json` (nu en TEST-nøgle; den rigtige private nøgle hører til i `sa-core`).
+- `trustedOrigins`: broen kasserer beskeder fra andre oprindelser. `embed.html?origin=` gør det samme fra start.
+- Belønningstabeller: `assets/rewards/ladder.json` (stige pr. indeks), `rooms.json`, `pieces.json`. Valideres af `pnpm rewards`.
 
 ## Test
 `pnpm e2e tests/contract` kører pakken mod elementet direkte og mod iframe-broen i `apps/host-demo`. SA-appens byggere kan pege `baseURL` på deres egen vært og køre samme filer.

@@ -234,8 +234,8 @@ export class SaMascotElement extends HTMLElement {
     if (seq !== this.loadSeq) return;
     let s = migrate(raw, this.now());
     const fresh = !s;
-    if (!s) s = freshState(this.now());
     if (DEV) this.offset = devClockOffset();
+    if (!s) s = freshState(this.now());
     const awayMs = Math.max(0, this.now() - s.lastSeen);
     const neglectBefore = s.mem.counts.neglectedHours;
     const r = catchUp(s, this.now(), this.rng);

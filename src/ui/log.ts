@@ -73,7 +73,7 @@ export async function renderLog(card: LogCard): Promise<HTMLCanvasElement> {
   for (const [r, dy] of [[16, -34], [10, -64]] as const) { ctx.beginPath(); ctx.arc(W / 2, by + dy, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
   ctx.fillStyle = FG;
   ctx.fillText(text, W / 2, by + 72, W - 260);
-  if (card.seal) drawSeal(ctx, W - 150, H - 230, 70, card.seal, FG, BG);
+  if (card.seal) drawSeal(ctx, W - 140, H - 152, 46, card.seal, FG, BG);
   ctx.font = '300 24px "Arial Narrow", "Helvetica Neue", Arial, sans-serif';
   (ctx as any).letterSpacing = '8px';
   ctx.fillText('SENSEARCHIVES.COM', W / 2, H - 130);

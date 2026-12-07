@@ -50,7 +50,7 @@ export interface RoomDrawOpts {
 
 /** Tegn et rum fra rooms.json. Kun hvidlistede primitiver. */
 export function roomSVG(room: Room, file: RoomsFile, o: RoomDrawOpts): string {
-  const [vw, vh] = file.viewBox;
+  const [ox, oy, vw, vh] = file.viewBox;
   const s = `stroke="${W}" stroke-width="1" vector-effect="non-scaling-stroke" fill="none"`;
   let out = '', spin = '';
   for (const p of room.prims) {
@@ -64,7 +64,7 @@ export function roomSVG(room: Room, file: RoomsFile, o: RoomDrawOpts): string {
   }
   if (spin) {
     const c = room.prims.find(p => p.t === 'circle') as { cx: number; cy: number } | undefined;
-    out += `<g class="spin${o.spin ? ' turn' : ''}" style="transform-origin:${c?.cx ?? vw / 2}px ${c?.cy ?? vh / 2}px">${spin}</g>`;
+    out += `<g class="spin${o.spin ? ' turn' : ''}" style="transform-origin:${c?.cx ?? ox + vw / 2}px ${c?.cy ?? oy + vh / 2}px">${spin}</g>`;
   }
   if (room.drawers) {
     const d = room.drawers;
@@ -77,8 +77,8 @@ export function roomSVG(room: Room, file: RoomsFile, o: RoomDrawOpts): string {
   }
   if (room.floor === 'meander') {
     const pat = `<pattern id="mf-${room.id}" width="16" height="14" patternUnits="userSpaceOnUse">${MEANDER_SVG.replace(/^<svg[^>]*>|<\/svg>$/g, '')}</pattern>`;
-    out = `<defs>${pat}</defs>` + out + `<rect x="0" y="${vh - 18}" width="${vw}" height="14" fill="url(#mf-${room.id})"/>`;
-  } else out += `<line x1="0" y1="${vh - 10}" x2="${vw}" y2="${vh - 10}" ${s}/>`;
+    out = `<defs>${pat}</defs>` + out + `<rect x="${ox - 400}" y="${oy + vh - 18}" width="${vw + 800}" height="14" fill="url(#mf-${room.id})"/>`;
+  } else out += `<line x1="${ox - 400}" y1="${oy + vh - 10}" x2="${ox + vw + 400}" y2="${oy + vh - 10}" ${s}/>`;
   // væg: officielle motiver / plader i faste pladser
   room.wall.slice(0, o.wallSlots).forEach((pos, i) => {
     const item = o.wall[i] || null;
@@ -88,7 +88,7 @@ export function roomSVG(room: Room, file: RoomsFile, o: RoomDrawOpts): string {
     else if (a?.text) out += `<rect x="${pos.x}" y="${pos.y}" width="${size}" height="${size}" ${s}/><text x="${pos.x + size / 2}" y="${pos.y + size / 2 + 3}" text-anchor="middle" fill="${W}" font-size="8" font-weight="900" font-family="'Arial Narrow',Arial,sans-serif">${esc(a.text)}</text>`;
     if (o.curate) out += `<rect class="slot${o.selected === i ? ' sel' : ''}" data-slot="${i}" x="${pos.x - 2}" y="${pos.y - 2}" width="${size + 4}" height="${size + 4}" fill="${o.selected === i ? W : K}" fill-opacity="${o.selected === i ? 0.25 : 0.01}" ${s.replace('fill="none"', '')}/>`;
   });
-  return `<svg class="roomsvg" viewBox="0 0 ${vw} ${vh}" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${out}</svg>`;
+  return `<svg class="roomsvg" viewBox="${ox} ${oy} ${vw} ${vh}" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${out}</svg>`;
 }
 
 /** Arkivplade: nummer, navn, farvevej, ARCHIVED-dato, evt. officielt motiv. Ingen opfundne tal. */

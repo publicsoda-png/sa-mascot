@@ -74,5 +74,54 @@ if (which === 'b' || which === 'all') {
   const da = await page(390, 844);
   await hatched(da, '/standalone/?sound=off&lang=da' + T); await shot(da, 'gate-b', '390-15-dansk');
 }
+
+if (which === 'c' || which === 'all') {
+  const PIECES = [
+    { key: 'tee-1312-1', orderRef: 'O1', at: '2026-12-07T12:00:00Z', number: '01', title: '1312 TEE', colorway: 'SORT', category: 'tee' },
+    { key: 'tee-rrr-2', orderRef: 'O2', at: '2026-12-07T12:00:00Z', number: '03', title: 'REAL RECOGNIZE REAL TEE', colorway: 'HVID', category: 'tee' },
+    { key: 'jeans-1', orderRef: 'O3', at: '2026-12-07T12:00:00Z', number: '13', title: 'JEANS', colorway: 'SORT DENIM', category: 'jeans' },
+  ];
+  const NAMES = ['', 'VISITOR', 'READER', 'KEEPER', 'KEY HOLDER'];
+  const ROOMS = ['street', 'front-desk', 'reading-room', 'stacks', 'vault'];
+  const cardFor = (i, extra = {}) => ({ account: i ? 'demo' : null, levelIndex: i, levelName: NAMES[i], peakIndex: i, pieces: i ? PIECES : [], openings: i ? [{ id: 'o1', at: '2026-12-07T18:00:00Z' }] : [], issuedAt: null, room: ROOMS[i], wall: i ? ['sticker:spray', 'piece:O1:tee-1312-1', 'sticker:real', 'piece:O3:jeans-1'] : ['sticker:spray'], seen: ROOMS.map(r => 'room:' + r).concat('door:x'), pending: [], ...extra });
+  const setCard = (p, c) => p.evaluate(c => { const m = document.querySelector('sa-mascot'); m.debug.setState({ stage: 'alive', stickers: ['spray', 'real', 'cowboy'], card: c }); }, c);
+  for (const [w, h, tag] of [[390, 844, '390'], [1280, 900, '1280']]) {
+    const p = await page(w, h);
+    await hatched(p, '/standalone/?sound=off&mascot_now=2026-12-07T13:00:00');
+    for (let i = 0; i <= 4; i++) { await setCard(p, cardFor(i)); await p.waitForTimeout(700); await shot(p, 'gate-c', `${tag}-rum-${i}-${ROOMS[i]}`); }
+    await dbg(p, "m.debug.setNow('2026-12-07T23:30:00')"); await setCard(p, cardFor(2)); await p.waitForTimeout(900); await shot(p, 'gate-c', `${tag}-rum-2-reading-room-nat`);
+    await p.context().close();
+  }
+  const p = await page(390, 844);
+  await hatched(p, '/standalone/?sound=off&mascot_now=2026-12-07T13:00:00');
+  await setCard(p, cardFor(2));
+  await p.locator('sa-mascot .plate-btn').click(); await p.waitForTimeout(300); await shot(p, 'gate-c', '390-rooms');
+  await p.locator('sa-mascot [data-x="card"]').click(); await p.waitForTimeout(300); await shot(p, 'gate-c', '390-the-card');
+  await p.keyboard.press('Escape');
+  await p.locator('sa-mascot .plate-btn').click(); await p.locator('sa-mascot [data-x="curate"]').click(); await p.waitForTimeout(300); await shot(p, 'gate-c', '390-curate');
+  await p.keyboard.press('Escape');
+  await p.locator('sa-mascot .chip.l').click(); await p.locator('sa-mascot [data-tab="pieces"]').click(); await p.locator('sa-mascot [data-piece="0"]').click(); await p.waitForTimeout(400); await shot(p, 'gate-c', '390-skuffer-plade');
+  await p.locator('sa-mascot [data-tab="stamps"]').click(); await p.waitForTimeout(200); await shot(p, 'gate-c', '390-stempler');
+  await p.keyboard.press('Escape');
+  const { writeFileSync } = await import('node:fs');
+  for (const i of [1, 2, 4]) {
+    await setCard(p, cardFor(i)); await p.waitForTimeout(300);
+    await p.locator('sa-mascot .tool.log').click(); await p.waitForTimeout(1800);
+    const src = await p.evaluate(() => document.querySelector('sa-mascot').shadowRoot.querySelector('.logimg')?.src);
+    if (src) { writeFileSync(`${OUT}gate-c/log-${['', 'standard', 'edition', '', 'inverteret'][i]}.png`, Buffer.from(src.split(',')[1], 'base64')); console.log(`${OUT}gate-c/log-${i}.png`); }
+    await p.keyboard.press('Escape');
+  }
+  // ceremonier (stillbilleder midt i og efter)
+  await setCard(p, cardFor(3, { seen: ['room:street', 'room:front-desk'], pending: ['room:stacks'], room: 'front-desk' }));
+  await p.evaluate(() => { const m = document.querySelector('sa-mascot'); m.ceremonyShown = false; m.maybeCeremony(); });
+  await p.waitForTimeout(700); await shot(p, 'gate-c', '390-key-turn-a');
+  await p.waitForTimeout(2200); await shot(p, 'gate-c', '390-key-turn-b');
+  await p.locator('sa-mascot .cere [data-x="enter"]').click(); await p.waitForTimeout(500);
+  await setCard(p, cardFor(3, { pending: ['piece:O1:tee-1312-1', 'piece:O2:tee-rrr-2'].map(x => x) }));
+  await p.evaluate(() => { const m = document.querySelector('sa-mascot'); m.ceremonyShown = false; m.maybeCeremony(); });
+  await p.waitForTimeout(400); await shot(p, 'gate-c', '390-indlemmelse-a');
+  await p.waitForTimeout(1600); await shot(p, 'gate-c', '390-indlemmelse-b');
+  await p.context().close();
+}
 await browser.close();
 console.log('KONSOLFEJL:', errors.length, errors.slice(0, 5));

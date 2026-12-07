@@ -15,7 +15,8 @@ export interface Room {
   wall: { x: number; y: number }[];
   prims: Prim[];
 }
-export interface RoomsFile { v: 1; viewBox: [number, number]; rooms: Room[] }
+/** viewBox = [x, y, w, h]; rummet tegnes i 390×300-koordinater, og viewBox udsnittet vises med 'meet'. */
+export interface RoomsFile { v: 1; viewBox: [number, number, number, number]; rooms: Room[] }
 
 export interface PieceRule { match: { keyPrefix?: string; category?: string; any?: boolean }; motif: string | null; stickers: string[]; pressed?: boolean }
 export interface PiecesFile { v: 1; rules: PieceRule[] }
